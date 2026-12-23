@@ -6,6 +6,14 @@
 
 The result in [paper.pdf](paper.pdf) excludes a structural class from the linear bound and identifies its sharp rate. We know of no argument from coverage alone to the hypothesis of Theorem 2. Such an implication is impossible at order two by [Ruzsa](https://doi.org/10.1007/BF01302934).
 
+## Prior work correction
+
+After the first release we located [Lidia López Sanz's note on partitions](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c/partitions.tex), committed on 22 December 2026. It gives a stronger result for ordinary disjoint pieces than the unweighted application in our first version.
+
+To see this, use uniform measure on $P$ in all positions in her prediction theorem. At each scale take only the selected cells and repeat the first piece. If $S=B_1+\cdots+B_r$, then $S+B_1$ fits by translation inside $S+S$. Hence the prediction set can have size at most $Kk^r$ with success one. Each cell has mass $m^{-r}$, where $m=s/k$. Multiplying the sum of squared masses divided by prediction set sizes by $s^r$ gives at least $\delta/K$ at each such level. A sequence with $m_{j+1}\ge m_j^2$ visits each of her half-open ranges at most once. Her bound gives the unweighted conclusion with constant 6 for this fixed repeated position. Her matching construction also treats intermediate scales.
+
+The weights in her prediction theorem concern the input measures and cell probabilities. The denominator $L_\gamma(R(t))$ in our weighted conclusion depends on the output multiplicity. The initial release missed this prior work and should be read with this correction.
+
 ## Experiments and failed routes
 
 1. One finite route would use several low-energy subsets of a group of size comparable to the product of their sizes. If the mixed sum misses only a power-saving number of targets, a bounded number of translates suffices. The [Davis–Codex transfer note](https://github.com/1337isnot1337/solved-conjectures/blob/98d50f2adf8efea92fd6b48e3e868e08827f21cc/research/erdos-1192-square-mean-bases/VECTOR-TRANSFERS.md) explains this prior reduction.
@@ -16,7 +24,7 @@ The result in [paper.pdf](paper.pdf) excludes a structural class from the linear
 
 ## Prior results and review
 
-[Contribution 183](https://github.com/conjectures-io/conjectures-contribution/pull/183) already obtains the loss for its Vandermonde blocks. We use its lift and moment estimates. Our extra steps include intermediate sizes, nonnested fractional packings, and a joint multiplier selection imposing the bound derived from [Ibáñez Sánchez's Theorem 1](https://zenodo.org/records/25484960/files/Casibus_Erdos_1192.pdf). This last comparison concerns only the displayed perfect-power condition. It does not apply to every conceivable congruence test.
+[Contribution 183](https://github.com/conjectures-io/conjectures-contribution/pull/183) already obtains the loss for its Vandermonde blocks. We use its lift and moment estimates. We also give a joint multiplier selection imposing the bound derived from [Ibáñez Sánchez's Theorem 1](https://zenodo.org/records/25484960/files/Casibus_Erdos_1192.pdf). This comparison concerns only the displayed perfect-power condition. It does not apply to every conceivable congruence test.
 
 Independent AI reviews examined the finite estimate, spectral localization, weighted endpoint, infinite construction and attribution. The manuscript separates the uniform constant from the order-dependent spectral argument, records the carry losses in the geometric example and spells out the single choice of multiplier. The final review reported no outstanding objection in that scope. The article remains subject to external scrutiny.
 

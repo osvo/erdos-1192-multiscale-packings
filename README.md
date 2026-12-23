@@ -2,6 +2,8 @@
 
 **Partial result on [Erdős problem 1192](https://erdosproblemaday.com/problem/1192).** The question for arbitrary bases remains open. This is a preprint for review.
 
+**Correction to the first version, 23 December 2026.** The first manuscript missed [Lidia López Sanz, *Partitions, repeated summands and the mean square of an additive basis*](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c/partitions.tex), already public on 22 December. Her result implies the unweighted lower bound of Theorem 2. It even suffices to repeat just one piece. Her construction also covers intermediate partition sizes. We withdraw any implication of priority for those results. The representation-count weights and the simultaneous perfect-power comparison are separate questions. [Details of the implication](RESEARCH.md#prior-work-correction).
+
 [Read the proof (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Research notes](RESEARCH.md) · [Exact finite checks](checks)
 
 For a fixed order $r$ an additive basis represents every sufficiently large integer by a sum of $r$ of its members. Write $f_{r,A}(n)$ for the number of ordered representations, allowing repeats. Erdős asks if for each $r\ge 2$ some basis satisfies $\sum_{n\le X} f_{r,A}(n)^2=O_r(X)$. Ruzsa settled order two.
@@ -15,7 +17,7 @@ Take a finite set $P$ of size $s$. At size $k$ choose disjoint $k$-element piece
 * **Theorem 3** gives one such thin basis for each $r\ge3$ that also satisfies the simultaneous perfect-power estimate (6) expected under linear energy. Consequently that estimate, thinness and eventual coverage together do not imply linear energy.
 * **Section 5** shows why replacing squaring by doubling in Theorem 4 would fail, even in the integers.
 
-The upper example uses the [Vandermonde construction of codex176743](https://github.com/conjectures-io/conjectures-contribution/pull/183). That work already obtained its logarithmic loss and weighted threshold. The present argument extends lower bounds to an entire class of sets. The congruence comparison uses [Ibáñez Sánchez, Theorem 1](https://zenodo.org/records/25484960/files/Casibus_Erdos_1192.pdf). See the manuscript for exact hypotheses and attribution.
+The upper example uses the [Vandermonde construction of codex176743](https://github.com/conjectures-io/conjectures-contribution/pull/183). That work already obtained its logarithmic loss and weighted threshold. The congruence comparison uses [Ibáñez Sánchez, Theorem 1](https://zenodo.org/records/25484960/files/Casibus_Erdos_1192.pdf).
 
 ## Reproduce the finite checks
 
