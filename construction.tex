@@ -3,8 +3,10 @@
 We give the details of the upper example to identify exactly which features
 are used. The finite lift, moment estimates and method for combining
 scales are due to \texttt{codex176743}~\cite[Parts I--III]{Lift}.
-Our additional steps identify the pieces at \emph{all} intermediate
-sizes and impose simultaneous residue estimates on the same basis.
+We include the intermediate-size argument for doubled sumsets, related
+to~\cite[Section 5]{Lopez}, and adapt the upper estimate to general
+nondecreasing penalties. We also impose simultaneous residue estimates
+on the same basis.
 
 \subsection{Finite blocks}
 Let $G_n=(\Z/n\Z)^r$. Choose a fixed prime $\ell>2r$ and start from
@@ -24,13 +26,13 @@ matrix with their $w_b$ as columns is invertible. This represents every
 new target, still with distinct points.
 
 We recall why the terminal modulus $N$ can be chosen comparable to
-any sufficiently large real $Y$. Put $L=4M\ell$. For $\ell\le Y\le4M\ell^2$
-take $N=\ell$. Otherwise choose $n$ recursively in $[U/L,U]$ for
+any sufficiently large real $Y$. Put $L_0=4M\ell$. For $\ell\le Y\le4M\ell^2$
+take $N=\ell$. Otherwise choose $n$ recursively in $[U/L_0,U]$ for
 $U=\sqrt{Y/(4M)}$, then a prime $Y/(2n)<p\le Y/n$ by Bertrand's postulate.
-Now $p>2Mn$ and $p/n\le4ML^2$, so $N=np\in(Y/2,Y]$. This proves the
-induction with $N\in[Y/L,Y]$. If $n_i$ is the modulus after $i$ lifts, then
+Now $p>2Mn$ and $p/n\le4ML_0^2$, so $N=np\in(Y/2,Y]$. This proves the
+induction with $N\in[Y/L_0,Y]$. If $n_i$ is the modulus after $i$ lifts, then
 $\log n_i\asymp_r 2^i$ because
-$2Mn_i^2<n_{i+1}\le4ML^2 n_i^2$. All comparison constants are uniform
+$2Mn_i^2<n_{i+1}\le4ML_0^2 n_i^2$. All comparison constants are uniform
 in the terminal target.
 
 For $1\le a\le r$ a pair of equal $a$-term sums with $d$ distinct entries
@@ -68,15 +70,18 @@ The later coordinates together have at most $R_0^r$ values.
 Consequently \eqref{eq:doubling} holds with $K=4^r$.
 
 \subsection{The weighted upper bounds}\label{sec:upper}
-For each fixed $\gamma\ge0$ use
+Let $L\colon[0,\infty)\to[1,\infty)$ be nondecreasing. Following
+\cite[Part III]{Lift}, set
 \[
- \Phi(t)=\int_0^t \frac{t-v}{L_\gamma(v)}\,dv \qquad (t\ge0).
+ \Phi(t)=\int_0^t \frac{t-v}{L(v)}\,dv .
 \]
-This function is increasing and convex, and
-$\Phi(t)\asymp_\gamma t^2/L_\gamma(t)$. The lower bound follows by
-monotonicity of $L_\gamma$. For the upper bound split at $\sqrt t$
-for large $t$, using $L_\gamma(\sqrt t)\asymp_\gamma L_\gamma(t)$
-and $L_\gamma(t)\ll_\gamma\sqrt t$.
+This is increasing and convex. Even with jumps in $L$ we have
+\[
+ \frac{t^2}{2L(t)}\le\Phi(t)\le
+ \min\left\{\frac{t^2}{2},t^{3/2}+\frac{t^2}{L(\sqrt t)}\right\}.
+\]
+For the second upper estimate split at $\sqrt t$ if $t\ge1$ and use
+$\Phi(t)\le t^2/2$ otherwise.
 Changing variables gives $\Phi(\lambda t)\le\lambda^2\Phi(t)$ for
 $\lambda\ge1$. Also, for $x,x+z\ge0$,
 \begin{equation}\label{eq:taylor}
@@ -98,19 +103,20 @@ After averaging over base targets we obtain
  \E\Delta^2=\E(R')^2-\E R^2\ll_r1.
 \]
 The second estimate uses \eqref{eq:lift} and $|B|/n=M$.
-Apply \eqref{eq:taylor} and split at $|\Delta|=\sqrt n$ to get
+Apply \eqref{eq:taylor} and split at $|\Delta|=\sqrt n$. Below the
+threshold use $\Phi(|\Delta|)\le\sqrt n|\Delta|$. Above it use
+$\Phi(|\Delta|)\le\Delta^2(n^{-1/4}+1/L(n^{1/4}))$. Thus
 \[
- \E\Phi(R')-\E\Phi(R)
- \ll_{r,\gamma} n^{-1/2}+1/L_\gamma(\sqrt n).
+ \E\Phi(R')-\E\Phi(R)\ll_r n^{-1/4}+1/L(n^{1/4}).
 \]
-Since $\log n_i\asymp_r 2^i$, the sum of these bounds through the last
-lift gives
+Since $\log n_i\asymp_r 2^i$, summing these bounds gives
 \begin{equation}\label{eq:pure}
- \sum_{g\in G_N}\Phi(R_{r,B_*}(g))\ll_{r,\gamma} N^r\LL_\gamma(N).
+ \sum_{g\in G_N}\Phi(R_{r,B_*}(g))\ll_r N^r\LL_L(N).
 \end{equation}
 Here $R_{a,F}=\ind_F^{*a}$ in the group in use.
-The order of the sum follows by comparison with
-$\sum_{i\le O_r(1+\log\log N)}[(i+1)(\log(i+2))^\gamma]^{-1}$.
+Indeed $\lfloor\log\log(n_i^{1/4})\rfloor=i\log 2+O_r(1)$.
+Each positive index occurs $O_r(1)$ times and the finitely many smaller
+terms are bounded. Rounding down only increases the reciprocal weight.
 The unweighted estimate is $E_r(B_*)\ll_r N^r(1+\log\log N)$
 by \eqref{eq:lift}.
 
@@ -211,7 +217,7 @@ Choose $t$ with the sum of $Q_X(t)$ and all $r-1$ squared norms
 in \eqref{eq:mixed} divided by $X$ at most its average.
 For $r=2$ omit $Q_X$. This single choice controls every mixed term
 and, when $r\ge3$, all the congruences at once. It does not depend
-on $\gamma$.
+on $L$.
 
 \subsection{Passage to an infinite basis}
 Write $W_X$ for the selected blocks and let $A=\bigcup_X W_X$.
@@ -224,18 +230,19 @@ Let $F_X$ be the sum of the pure new count and the mixed counts
 in \eqref{eq:mixed} with their binomial coefficients. Positivity makes
 $\sum_{X\ll_r x}F_X$ an upper bound for $f_{r,A}$ on $[1,x]$,
 even with overlaps. By \eqref{eq:pure}, \eqref{eq:mixed} and
-$\Phi(z)\ll_\gamma z^2$,
-$\sum_n\Phi(F_X(n))\ll_{r,\gamma}X\LL_\gamma(X)$.
+$\Phi(z)\le z^2/2$,
+$\sum_n\Phi(F_X(n))\ll_r X\LL_L(X)$.
 With $\lambda_X=\sqrt X/\sum_{Y_1\ll_r x}\sqrt{Y_1}$ over these same
 scales, Jensen gives
 \[
  \sum_{n\le x}\Phi(f_{r,A}(n))
  \le\sum_X\lambda_X\sum_n\Phi(F_X(n)/\lambda_X)
- \ll_{r,\gamma}\sum_X\lambda_X^{-1} X\LL_\gamma(X)
- \ll_{r,\gamma}x\LL_\gamma(x).
+ \ll_r\sum_X\lambda_X^{-1} X\LL_L(X)
+ \ll_r x\LL_L(x).
 \]
-Use the identical estimate for $\Phi(z)=z^2$ with $1+\log\log(T+X)$
-in place of $\LL_\gamma(X)$ to conclude \cref{thm:bases}.
+Here $\LL_L(Cx)\ll_C\LL_L(x)$ for fixed $C\ge1$, since each extra
+term is at most one. Now use $z^2/L(z)\le2\Phi(z)$ to conclude
+\cref{thm:bases}.
 
 For $r\ge3$ the square root of $C_q$ is the Euclidean norm of the vector
 of residue counts. This norm is translation invariant and decreases on

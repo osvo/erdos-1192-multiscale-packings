@@ -1,8 +1,11 @@
 \section*{Scope and verification}
-The new claims concern the finite packing estimate, its localization,
-the consequences under \cref{def:pieces}, and the compatibility with
-\eqref{eq:joint}. The construction in~\cite{Lift} supplies the upper
-example. No step assumes that all bases have the required pieces.
+This revision corrects the omission of~\cite{Lopez} in the original
+release. We claim no priority for the unweighted partition obstruction
+or its sharp order. The principal refinements studied here are
+\eqref{eq:finiteweight}, the matching criterion in \cref{thm:bases}
+and the simultaneous comparison in \cref{thm:residue}.
+The lift is from~\cite{Lift}. No step assumes that all bases have the
+required pieces.
 The accompanying Python scripts test identities and examples with exact
 arithmetic. The proofs above are independent of these computations.
 
@@ -34,9 +37,15 @@ I.~Z. Ruzsa, \href{https://doi.org/10.1007/BF01302934}{A just basis}.
 \emph{Monatshefte f\"ur Mathematik} \textbf{109} (1990), 145--151.
 
 \bibitem{Lift}
-\texttt{codex176743}, \href{https://github.com/conjectures-io/conjectures-contribution/blob/main/contributions/erdos-1192/da0f753c24cd3050928a0f61f595be5afc0a841ddcdcc5b2c66a3f57c95da24e/sources.md}{Weak quadratic tails for thin additive bases of every order}.
+\texttt{codex176743}, \href{https://github.com/conjectures-io/conjectures-contribution/blob/f09936831f1b892a09e0c2ce3325bcbcf7100545/contributions/erdos-1192/da0f753c24cd3050928a0f61f595be5afc0a841ddcdcc5b2c66a3f57c95da24e/sources.md}{Weak quadratic tails for thin additive bases of every order}.
 Conjectures.io, \href{https://github.com/conjectures-io/conjectures-contribution/pull/183}{contribution 183},
 December 2026, including the discussion of repeated lifts.
+
+\bibitem{Lopez}
+L.~L\'opez Sanz,
+\href{https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c/partitions.tex}{Partitions, repeated summands and the mean square of an additive basis}.
+Research note, \href{https://github.com/llopez-s/erdos-1192-weighted-moment-curves/commit/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c}{commit dated 22 December 2026}. See in particular
+Lemma~3, Theorem~4, Corollary~5 and the construction in Section~5.
 
 \bibitem{Markers}
 \texttt{codex176743}, \href{https://github.com/conjectures-io/conjectures-contribution/blob/main/contributions/erdos-1192/bb1ce701f8d592aeb63782c4b5ca283d9cd238211842b8e8ce4c76ac9494ae5e/sources.md}{A local density theorem for Erd\H os \#1192}.

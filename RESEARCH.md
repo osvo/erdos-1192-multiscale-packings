@@ -31,3 +31,26 @@ Independent AI reviews examined the finite estimate, spectral localization, weig
 ## Next mathematical question
 
 Find small-energy finite sets whose mixed sums have a power-saving exceptional set while escaping the packing condition. In particular, try several input coordinates and nonlinear dependence of the final coordinates on earlier choices. If this is impossible, one needs a proof of a more general obstruction that does not assume the existence of pieces.
+
+
+## Revised result on output counts
+
+The original truncation used $C=E_r(P)/s^r$. An arbitrarily slow divergence of $\sum_j 1/L(\exp(\exp j))$ can make the cost of omitting the initial levels important. The revision instead uses the moment $V$ of order $2-1/(r+1)$ and the Hausdorff–Young inequality. At every sufficiently large scale it locates the energy by the transform of the full set. An equal-sum solution can also be assigned directly to scales in the separate argument of Section 2.
+
+The five subsequences in Proposition 6 make the regions $m^{-14}\le h\le m^{-1/2}$ disjoint within each subsequence. Truncation at $m^{12r}$ and summation by parts give the coefficient 20. The number of omitted levels is $O(1+\log\log(T+V))$. This is absorbed by the weighted moment for the stated range of penalties. The proof of the matching upper estimate uses monotonicity and permits jumps in $L$.
+
+The independently reviewed draft was clarified on fractional weights in the joint grouping. Weighting a measure inside a squared norm would square the coefficient. The proof instead uses $\sum_b v_b g_b^2\le g^2$ when $0\le g_b\le g$ and $\sum_b v_b g_b\le g$. The [prediction tests](checks/predictions.py) check 80 families at orders two to five, 3,926 signed cells, dyadic enclosures of fractional powers and 1,089 ordered pairs of endpoints for a discontinuous penalty. In every tested family $a_0>h$ somewhere, illustrating why the inverse-transform comparison is needed.
+
+A separate review of the assembled text also checked the precise formula on page 1 of the [Ibáñez Sánchez source](https://zenodo.org/records/25484960/files/Casibus_Erdos_1192.pdf), the date of the López Sanz commit and the fixed revision of the upper construction. The review closed its objections. It did not establish worldwide priority.
+
+## Signed cubic curves
+
+The experiment with $C+D+E$ above led to asking whether $E$ could be chosen arbitrarily to make $C-C+E$ nearly cover the group while preserving bounded normalized third energy. For this paragraph and in the [supplement](stability.pdf), $D$ denotes the full difference set. It is a graph over the first two coordinates away from the origin. A vertical fiber of centers comes close to covering everything, but has third energy $q^5$.
+
+Counting intersections of translates in arbitrary pairs is insufficient because some points can have high multiplicity. The supplement first isolates pairs whose intersection meets every third translate in at most four points. It then selects one of the two types of representations for pairs within large translates of the signed curves. The residual graph has $O(q^{5/3})$ ordered edges by counting triples of neighbors. The result applies to any third set and gives a necessary size ratio $(1+\sqrt7)/3$ for near-coverage at third energy $O(q^3)$. It does not imply existence at that ratio.
+
+The [finite tests](checks/stability.py) enumerate all 3,632 good shifts over the prime fields of sizes 5, 7, 11 and 13. They check all 3,125 graphs $E=\{(x,x^2,z_x)\}$ over the field of five elements and selected examples at $q=49,53$. For the pair and triple comparisons, the program constructs the actual translates from the original curve. The asymptotic estimates use no numerical extrapolation.
+
+## Remaining obstacle
+
+In orders three and higher we do not know whether coverage forces sufficiently many of the predictions used in the weighted theorem. In the finite route the new obstruction only treats one pair of signed curves, and the size threshold still permits larger fixed multiples of $q$. A concrete next question is whether there are $E_q$ of size at most $2q$ with $E_3(E_q)=O(q^3)$ such that $C-C+E_q$ has $O(q^{3-\epsilon})$ missing points for some fixed $\epsilon>0$ as primes $q$ grow.

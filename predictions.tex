@@ -1,0 +1,211 @@
+\section{Weights on representation counts}\label{sec:weighted}
+
+\subsection{The experiment at one scale}
+We use the prediction framework of L\'opez Sanz~\cite[Sections 2--3]{Lopez}.
+The inputs here come from $\mu=\ind_P/s$. We allow fractional coefficients
+on its parts. Our aim is to measure energy after dividing the square of
+each output count by a function of \emph{that count}.
+
+Fix any real $m\ge2$. Take finitely many measures $0\le\nu_a\le\mu$
+of masses $m^{-2}\le w_a\le m^{-1}$ and coefficients $t_a\ge0$
+such that $\sum_a t_a\nu_a\le\mu$. For each $a$ take a finite family
+of nonnegative measures $\rho_{ab}$, of positive masses $u_{ab}$,
+and coefficients $v_{ab}\ge0$. With $\rho=\mu^{*(r-1)}$ require
+$\rho_{ab}\le\rho$ and $\sum_b v_{ab}\rho_{ab}\le\rho$.
+The grouping may depend on $a$.
+In cell $(a,b)$ draw two independent samples from $\nu_a/w_a$ and an
+independent sample from $\rho_{ab}/u_{ab}$. Give the three samples
+arbitrary fixed signs for that cell. For a nonempty finite set $D_{ab}$,
+let $\gamma_{ab}$ be the probability that the signed sum lies in $D_{ab}$.
+Write
+\[
+ \Pi_m=s^r\sum_{a,b} t_a v_{ab}\frac{(w_a u_{ab}\gamma_{ab})^2}{|D_{ab}|}.
+\]
+In \cref{def:pieces} use the uniform restrictions of $\mu$ to the first
+pieces, with $t_a=v_{ab}=1$. In each row use the convolutions of the restrictions
+to the remaining pieces in the selected tuples. Their sum is dominated by
+$\mu^{*(r-1)}$ by disjointness in each position.
+Take all signs positive and $D_{ab}=S+B_1$ with $S=\sum_i B_i$.
+A translate of $S+B_1$ is contained in $2S$, so
+$\gamma_{ab}=1$, $w_a u_{ab}=m^{-r}$ and $\Pi_m\ge\delta/K$.
+More generally the same lower estimate follows if just $|S+B_1|\le Kk^r$.
+For the fractional families in \cref{thm:packing} let $t_a$ be the
+first weight and $v_{ab}$ the product of the other weights.
+Expanding the convolution of the weighted sums of the restrictions
+verifies $\sum_b v_{ab}\rho_{ab}\le\rho$. In particular $\Pi_m\ge\score_m$.
+
+\subsection{Localization with a subquadratic moment}
+Use Haar probability $d\xi$ as before and put
+\[
+ h=|\wh\mu|^2,\quad d\sigma=s^r\,d\xi,\quad
+ p=2-\frac{1}{r+1},\quad \kappa=r+\tfrac12,\quad
+ V=s^{-r}\sum_x R(x)^p,\quad Q=V^{1+1/r}.
+\]
+In particular $V\ge1$ since the counts are integers and $\sum R=s^r$.
+
+\begin{lemma}\label[lemma]{lem:shell}
+For each such experiment,
+\[
+ \Pi_m\le I_m+4Qm^{-1/4},\qquad
+ I_m=\int_{\{m^{-14}\le h\le m^{-1/2}\}}h^r\,d\sigma .
+\]
+\end{lemma}
+\begin{proof}
+We first recall the Fourier comparison from~\cite{Lopez}, including
+the changes for fractional parts. Write
+\[
+ a_0=\sum_a t_a|\wh\nu_a|^2,\quad
+ b_0=\sum_a t_a|\wh\nu_a|^4/w_a^2,\qquad
+ U=\int b_0 h^{r-1}\,d\sigma .
+\]
+Then $0\le b_0\le a_0\le1/m$ since $\sum_a t_aw_a\le1$.
+Cauchy--Schwarz on $D_{ab}$ and Parseval give
+\[
+ \frac{(w_a u_{ab}\gamma_{ab})^2}{|D_{ab}|}
+ \le w_a^{-2}\norm{\nu_a*\nu_a*\rho_{ab}}_2^2 .
+\]
+Indeed the signed convolution has mass $w_a^2u_{ab}\gamma_{ab}$
+on that set and reflections do not change its squared norm.
+After restoring positive signs put $g_b=\nu_a*\nu_a*\rho_{ab}$
+and $g=\nu_a*\nu_a*\rho$. Since $0\le g_b\le g$ and
+$\sum_b v_{ab}g_b\le g$, we have $\sum_b v_{ab}g_b^2\le g^2$
+pointwise. Summing and applying Parseval again gives $\Pi_m\le U$.
+
+The inverse transform of $h-a_0$ is nonnegative because
+$\sum_a t_a\nu_a*\widetilde\nu_a\le(\sum_a t_a\nu_a)*\widetilde\mu
+\le\mu*\widetilde\mu$, with $\widetilde\nu(x)=\nu(-x)$.
+The inverse transforms of $b_0$ and $h$ are also nonnegative.
+For $2\le l\le r$, replace one $b_0$ first by $a_0$ using pointwise
+domination and then by $h$ using the coefficient at zero of
+$(h-a_0)b_0^{l-1}h^{r-l}$. This gives
+\[
+ \int b_0^l h^{r-l}\,d\sigma\le
+ \int b_0^{l-1} h^{r-l+1}\,d\sigma,\qquad
+ \int b_0^r\,d\sigma\le U .
+\]
+
+The key bounds depending only on the smaller moment are
+\begin{equation}\label{eq:subquad}
+ \int h^\kappa\,d\sigma\le Q,\qquad
+ \int b_0^{\kappa/2}\,d\sigma\le m^{3\kappa-2}Q .
+\end{equation}
+Let $p'=p/(p-1)=2\kappa/r$ and $\alpha=p'/p=1+1/r$.
+The Hausdorff--Young inequality here follows by interpolation between
+the counting $\ell^1$ to $L^\infty$ estimate and Parseval, with measure
+$d\xi$. For any finite nonnegative measure $\nu$ it gives
+\[
+ \int|\wh\nu|^{2\kappa}\,d\sigma
+ \le s^r\left(\sum_x(\nu^{*r}(x))^p\right)^\alpha .
+\]
+For $\mu^{*r}=R/s^r$ the right hand side is $Q$.
+For the second bound apply convexity with weights $t_aw_a$,
+placing missing weight at zero. Then
+\[
+ b_0^{\kappa/2}\le
+ \sum_a t_a w_a^{1-3\kappa/2}|\wh\nu_a|^{2\kappa}
+ \le m^{3\kappa-2}\sum_a t_a|\wh\nu_a|^{2\kappa}.
+\]
+Writing $Z_\nu=\sum_x(\nu^{*r}(x))^p$, we have $Z_{\nu_a}\le Z_\mu$
+and $\sum_a t_a Z_{\nu_a}\le Z_\mu$.
+Indeed each $\nu_a^{*r}\le\mu^{*r}$, and replacing the last $r-1$
+factors by $\mu$ gives $\sum_a t_a\nu_a^{*r}\le\mu^{*r}$.
+Thus $\sum_a t_a Z_{\nu_a}^\alpha\le Z_\mu^\alpha$, proving
+\eqref{eq:subquad}.
+
+On $h>m^{-1/2}$ the integrand of $U$ is at most
+$m^{-1}m^{3/4}h^\kappa$. On $h<m^{-14}$ use
+$r-1=\kappa-2+1/2$ and H\"older to bound the contribution by
+\[
+ m^{-7}\left(\int b_0^{\kappa/2}\,d\sigma\right)^{2/\kappa}
+       \left(\int h^\kappa\,d\sigma\right)^{1-2/\kappa}
+ \le m^{-1-4/\kappa}Q.
+\]
+On the remaining region Young's inequality bounds the integral by
+$U/r+(1-1/r)I_m$. Moving $U/r$ to the left proves the lemma.
+\end{proof}
+
+\subsection{A weighted inequality across scales}
+\begin{prop}\label[prop]{prop:weighted}
+Let $L\colon[0,\infty)\to[1,\infty)$ be nondecreasing and set
+$W_L=s^{-r}\sum_x R(x)^2/L(R(x))$.
+For any finite sequence with $m_1\ge2$ and $m_{j+1}\ge m_j^2$,
+with independent choices of experiments,
+\begin{equation}\label{eq:finiteweight}
+ \sum_j\frac{\min(1,\Pi_{m_j})}{L(m_j^{12r})}
+ \le 20W_L+O(1+\log\log(T+V)).
+\end{equation}
+If $L(t)\le A_0t^{1/(r+1)}$ for $t\ge1$, the right hand side is
+$O_{A_0}(W_L)$.
+\end{prop}
+\begin{proof}
+Discard the indices with $m_j<Q^4$. Their contribution is
+$O(1+\log\log(T+V))$ by the cap and $m_j\ge2^{2^{j-1}}$.
+The errors $4Qm_j^{-1/4}$ on the remaining indices sum to $O(1)$
+by geometric decay. It remains to sum $I_{m_j}/L(m_j^{12r})$.
+Separate the remaining sequence by index modulo five. Within one
+subsequence consecutive scales satisfy $m'\ge m^{32}$, so the
+regions in \cref{lem:shell} are pairwise disjoint.
+
+Relabel this subsequence $m_1,\ldots,m_J$. Put
+$H_j=m_j^{12r}$ and $F(u)=s^{-r}\sum_{R(x)\le u} R(x)^2$.
+Discarding counts above $H_j$ changes the transform of $R$ by at most
+$s^r V/H_j^{p-1}$ in supremum norm. Since $12r(p-1)\ge7r+2$
+for $r\ge2$ and $V\le m_j$, we have $H_j^{p-1}\ge 2V m_j^{7r}$.
+On every one of the first $j$ regions,
+$|\wh R|=s^r h^{r/2}\ge s^r m_j^{-7r}$.
+At least half this modulus survives truncation. Parseval therefore gives
+\[
+ F(H_j)\ge\tfrac14\sum_{i\le j} I_{m_i}.
+\]
+Set $\lambda_j=1/L(H_j)$ and $\lambda_{J+1}=0$.
+Summation by parts yields
+\[
+ W_L\ge\sum_{j=1}^J(\lambda_j-\lambda_{j+1})F(H_j)
+ \ge\tfrac14\sum_{i=1}^J \lambda_i I_{m_i}.
+\]
+This costs $4W_L$ for each of five subsequences. Finally
+$1\le V\le A_0 W_L$ under the extra growth hypothesis.
+\end{proof}
+
+\commentary{From finite estimates to bases}
+Under \cref{def:pieces}, start with the largest dyadic $k_1\le cs$.
+While $m_j^2\le s$, take the largest dyadic $k_{j+1}\le s/m_j^2$.
+Then $m_j^2\le m_{j+1}<2m_j^2$, $m_j=s/k_j$ and
+$\log m_j\asymp_c 2^j$. The last index $J$ has $m_J^2>s$.
+As $\Pi_{m_j}\ge\delta/K$, \eqref{eq:finiteweight} implies
+$W_L\gg\LL_L(s)$ for the penalties of \cref{thm:bases}.
+Indeed choose a fixed integer $B$ so large that $m_j^{12r}\le\exp(\exp(Bj))$
+and $BJ\ge\log\log(T+s)$. In the defining sum for $\LL_L(s)$
+the indices in $[Bj,B(j+1))$ cost at most $B/L(m_j^{12r})$.
+The first $B$ terms cost $O(B)$, absorbed using $W_L\ge1/A_0$.
+
+Take $P=A\cap[1,\lfloor X/r\rfloor]$. By coverage and containment
+$X^{1/r}\ll_r s\le X$. Thus $\LL_L(s)\asymp_r\LL_L(X)$ since the upper summation limits
+differ by $O_r(1)$ for large $X$. The counts from $P$ are bounded by
+$f_{r,A}$ and supported on $[1,X]$. Monotonicity of $t^2/L(t)$ on the
+integers now proves the lower bound in \cref{thm:bases}.
+
+\commentary{Partitions and partial success}
+The same lower bound holds under a version of the partition condition
+of~\cite{Lopez}. For every integer $2\le m\le s$ allow at most $Bm$
+parts of size at most $s/m$ in each position, with discarded points allowed.
+For each selected tuple of parts choose one part to repeat independently,
+a sign for each draw and a nonempty prediction set. Suppose the sum of
+these set sizes is at most $K s^r$ and the total success probability
+under independent uniform original draws and the extra draw is at least
+$\delta$. Omitted tuples count as failures. All constants are uniform.
+At most $rB/m$ probability uses a part of mass below $m^{-2}$.
+At each scale $m\ge 2rB/\delta$ some repeated position thus retains
+success at least $\delta/(2r)$. The position may vary with the scale. The Fourier comparison in \cref{lem:shell} allows
+individual signs on the other inputs when $\rho_{ab}$ is the convolution of their restrictions,
+since each factor can be reflected before restoring positive signs.
+With unit coefficients, Cauchy--Schwarz over the retained cells gives $\Pi_m\ge\delta^2/(4r^2K)$.
+Use $m_j=2^{2^j}\le s$, discarding only a bounded initial segment,
+and the same comparison with $\LL_L(s)$. This proves the assertion.
+
+Taking $L=1$ and $X=\lfloor\exp(1/\varepsilon)\rfloor$, the unweighted
+bound and $f_{r,A}(n)\le X^{r-1}$ for $n\le X$ also give
+\[
+ \sup_{X\ge1} X^{-1}\sum_{n\le X} f_{r,A}(n)^{2-\varepsilon}
+      \gg \log(1/\varepsilon)\qquad(\varepsilon\downarrow0).
+\]

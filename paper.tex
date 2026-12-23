@@ -1,6 +1,6 @@
 % !TEX program = pdflatex
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[margin=27mm,top=25mm,bottom=25mm,headheight=15pt,headsep=7mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amsthm,mathtools}
 \usepackage{newtxtext,newtxmath}
@@ -13,7 +13,7 @@
   pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
 \usepackage[nameinlink,capitalise]{cleveref}
 \setlength{\parindent}{1.15em}
-\setlength{\parskip}{1.6pt}
+\setlength{\parskip}{1.3pt}
 \setlength{\emergencystretch}{1.7em}
 \setlist{nosep,leftmargin=*}
 \pagestyle{fancy}\fancyhf{}
@@ -57,19 +57,21 @@
 {\LARGE\bfseries\color{ink}A multiscale obstruction for additive bases\\[3pt]
 with small second moment}\\[10pt]
 {\large Juan Camilo Osorio Oviedo}\\[4pt]
-{\small\theday\quad$\cdot$\quad Preprint for review}
+{\small\theday\quad$\cdot$\quad Revised preprint for review}
 \end{center}
 \begin{abstract}
-We bound the number of widely separated scales at which a finite set admits
-large families of pieces whose joint sumsets have small doubles.
-The pieces may be chosen independently in each summand and at every scale.
-If the condition holds throughout the large prefixes of a basis of order $r$,
-its second moment up to $X$ is at least of order $X\log\log X$.
-We also obtain sharp lower bounds with weights depending on the number
-of representations, including a divergent borderline weight.
-The Vandermonde construction of \texttt{codex176743} attains these orders.
-For $r\ge3$ one can choose its dilations so that even the simultaneous
-perfect-power congruence bound expected at linear energy holds.
+L\'opez Sanz proved that small expansion of repeated parts across many
+scales forces a logarithmic loss in the mean square of an additive basis.
+We study what remains of that loss when each square is divided by a
+nondecreasing function $L$ of the representation count. Under mild
+growth and monotonicity hypotheses there exists a basis in this class
+with bounded weighted mean precisely when
+$\sum_{j\ge1}1/L(\exp(\exp j))$ converges. A Fourier estimate using
+a subquadratic moment gives the lower bound, even with partial success
+in predicting sums. One basis from the Vandermonde construction of
+\texttt{codex176743} attains the bounds for all these functions.
+In orders at least three the same basis can meet the simultaneous
+perfect-power congruence estimate required at linear energy.
 The unrestricted existence question remains open.
 \end{abstract}
 
@@ -121,33 +123,41 @@ a coset of a subgroup of order at most $Kk^r$. The subgroup may depend on
 the entire choice of pieces. In the integers, a progression of length
 at most $Kk^r/2$ containing the sumset also suffices.
 
-\begin{theorem}[Consequences for bases]\label{thm:bases}
+Put $T=\exp(\exp(e))$. For a nondecreasing function
+$L\colon[0,\infty)\to[1,\infty)$ write
+\[
+ \LL_L(x)=1+\sum_{1\le j\le\log\log(T+x)}
+                \frac{1}{L(\exp(\exp j))}.
+\]
+Call $L$ admissible if $L(t)\le A_0t^{1/(r+1)}$ for $t\ge1$ with
+some fixed $A_0$, and $t^2/L(t)$ is nondecreasing on nonnegative integers.
+
+\begin{theorem}[Weights on the output counts]\label{thm:bases}
 Every basis satisfying \cref{def:pieces} obeys, for all sufficiently large $X$,
 \begin{equation}\label{eq:loglog}
  \sum_{n\le X} f_{r,A}(n)^2\gg X\log\log X .
 \end{equation}
-More generally let $T=\exp(\exp(e))$, and for fixed $\gamma\ge0$ put
-\[
- L_\gamma(t)=\log\log(T+t)\,[\log\log\log(T+t)]^\gamma,\qquad
- \LL_\gamma(x)=1+\sum_{2\le j\le\log\log(T+x)}
-                   \frac{1}{j(\log j)^\gamma}.
-\]
-Then the same bases satisfy
+More generally for every admissible $L$,
 \begin{equation}\label{eq:weighted}
- \sum_{n\le X}\frac{f_{r,A}(n)^2}{L_\gamma(f_{r,A}(n))}
-       \gg X\LL_\gamma(X) \qquad(0\le\gamma\le1).
+ \sum_{n\le X}\frac{f_{r,A}(n)^2}{L(f_{r,A}(n))}
+       \gg X\LL_L(X).
 \end{equation}
-For each $r$ there is a single basis satisfying the condition and attaining
-the corresponding upper bounds in \eqref{eq:loglog} and \eqref{eq:weighted},
-with the latter upper bound valid for every fixed $\gamma\ge0$.
-Constants may depend on the fixed parameters.
+For each $r$ a single basis satisfying the condition attains the matching
+upper bound for all these $L$. In fact its upper bound holds for every
+nondecreasing $L\ge1$. Constants may depend on the fixed parameters.
 \end{theorem}
 
-At $\gamma=1$ the loss $\LL_1(X)$ still diverges, of order
-$\log\log\log\log X$ as $X\to\infty$. The lower bounds concern
-a class of bases. We do not know how to deduce \cref{def:pieces}
-from coverage. In fact the order-two result of Ruzsa prevents such
-an implication at $r=2$.
+Taking $L=1$ gives \eqref{eq:loglog}. For example, put
+\[
+ L_\gamma(t)=\log\log(T+t)\,[\log\log\log(T+t)]^\gamma,\qquad\gamma\ge0.
+\]
+For $0\le\gamma\le1$ these functions are admissible by differentiation.
+The summands defining $\LL_{L_\gamma}$ are comparable for $j\ge2$ to
+$1/(j(\log j)^\gamma)$. At $\gamma=1$ this gives a loss of order
+$\log\log\log\log X$ as $X\to\infty$. For $\gamma>1$ the construction
+has bounded weighted mean. We do not know how to deduce
+\cref{def:pieces} from coverage. Indeed Ruzsa's result prevents
+such an implication at $r=2$.
 
 \begin{theorem}[Perfect-power moduli]\label{thm:residue}
 For $r\ge3$ the basis attaining the bounds above may also be chosen so
@@ -164,22 +174,32 @@ In particular, for every finite set $\db$ of positive integers,
 \end{theorem}
 
 \commentary{Relation to earlier work}
-The construction, the $X\log\log X$ order for that construction and
-its weighted threshold already appear in the December notes
-of \texttt{codex176743}~\cite{Lift}. We prove the lower bounds for
-\emph{every} basis with the stated condition on pieces, and show that
-these bounds and \eqref{eq:mod} can hold simultaneously.
+The first version missed the prior note of L\'opez Sanz~\cite{Lopez},
+in a commit dated 22 December 2026. Her prediction theorem already implies
+\eqref{eq:loglog} for \cref{def:pieces}, even with only one summand
+repeated. The reduction is given in \cref{sec:weighted}.
+Her construction also treats intermediate partition sizes.
+The Vandermonde lift and the weighted threshold for that particular
+construction are due to \texttt{codex176743}~\cite{Lift}.
+Here we give an alternative packing proof, study \emph{output}
+penalties for an entire class, and impose \eqref{eq:mod} simultaneously
+on a basis attaining the rates.
 Earlier projection arguments include the character estimates
 in~\cite{Lift}, the order-three residue tests in~\cite{Markers},
 and the simultaneous-moduli inequality of Ib\'a\~nez
-S\'anchez~\cite{Ibanez}. The last gives \eqref{eq:joint} for a thin
-basis if \eqref{eq:main} holds, by substituting $X\asymp s^r$
-and $E_r(P)=O(X)$ in that inequality.
+S\'anchez~\cite{Ibanez}. For $r\ge3$, $P\subseteq[1,X]\cap\Z$ with integral $X\ge1$, and any
+finite $\db\subset\Z_{>0}$, his Theorem~1 gives, in our notation,
+\[
+ \sum_{d\in\db}d^r C_{d^r}(P)^r
+ \le 2\zeta(r-1)^r\left(rX+\zeta(r)\sum_{d\in\db}d^r\right) E_r(P).
+\]
+Substituting $X\asymp s^r$ and $E_r(P)=O(X)$ from \eqref{eq:main}
+gives \eqref{eq:joint} in the range of interest.
 \Cref{thm:residue} shows that the resulting necessary bound, even
 combined with full eventual coverage and thinness, is insufficient.
 This comparison is confined to the displayed perfect-power estimate.
 
-\section{A finite packing inequality}\label{sec:packing}
+\section{An alternative finite packing proof}\label{sec:packing}
 At a given level choose an integer $1\le k\le s/2$ and put $m=s/k$,
 which need not be an integer.
 For each position $i=1,\ldots,r$ let $\calB_i$ consist of $k$-sets in $P$
@@ -204,6 +224,12 @@ If $m_1\ge2$ and $m_{j+1}\ge m_j^2$, then for arbitrary choices satisfying
  \sum_j\score_{m_j}\le10\cp_r(P).
 \]
 \end{theorem}
+
+For ordinary disjoint pieces the prediction argument in~\cite{Lopez}
+gives the stronger constant $6$. The fractional variant is also close
+to that method. We retain the direct proof below because it apportions
+each equal-sum solution among levels and does not require the prediction
+inequality.
 
 \subsection{Three Fourier averages}
 Integrate over the dual group with Haar probability measure.
@@ -240,7 +266,7 @@ $2S(\mathbf B)$. Cauchy--Schwarz and Parseval give
        \norm{\rho_{\mathbf B}*\rho_{\mathbf B}}_2^2
    =s^r\int\prod_{i=1}^r b_i.
 \end{equation}
-Both results below therefore hold also for the middle expression,
+The bound in \cref{thm:packing} holds also for the middle expression,
 which takes into account the actual sum multiplicities.
 
 \subsection{Charging each solution at most once}
@@ -287,95 +313,7 @@ Both chains together cost at most $8C$ from \eqref{eq:charge} and
 $4C\sum_j m_j^{-2}\le4C/3$ from the remaining regions,
 since $m_j\ge2^j$. This proves \cref{thm:packing}.\hfill$\square$
 
-\section{Where the energy occurs}\label{sec:weighted}
-Put $h=|\wh P|^2/s^2$, so $s^r\int h^r=C$. The next estimate locates
-energy using the Fourier transform of the \emph{whole} set.
-\begin{lemma}\label[lemma]{lem:shell}
-At a single level,
-\[
- \score_m\le I_m+2r C m^{-1/2},\qquad
- I_m=s^r\int_{\{m^{-r-1}\le h\le m^{-1/2}\}} h^r .
-\]
-\end{lemma}
-\begin{proof}
-At a fixed position $h-a$ is the transform of a nonnegative measure
-on differences, since $u\le1$. The same is true of $b$ by its definition.
-The inverse transform of $(h-a)b^{r-1}$ is therefore nonnegative
-at zero. In particular
-\[
- Z:=s^r\int b^r\le s^r\int a b^{r-1}\le s^r\int h b^{r-1}.
-\]
-By \eqref{eq:point} and \eqref{eq:norm},
-$s^r\int b^{r-1}\le s^r\int a^{r-2}f\le C m^r$.
-Thus the part with $h<m^{-r-1}$ costs at most $C/m$.
-On $h>m^{-1/2}$, use $b/h\le m^{-1/2}$ to bound the contribution
-by $Cm^{-(r-1)/2}$. On the middle region apply
-$hb^{r-1}\le h^r/r+(1-1/r)b^r$. Moving $(1-1/r)Z$ to the left
-proves the bound for $Z$. Use \eqref{eq:score} and H\"older across
-the positions.
-\end{proof}
-
-\begin{prop}\label[prop]{prop:weighted}
-If $P$ satisfies \cref{def:pieces}, then, for all sufficiently large $s$,
-\[
- C\gg\log\log s,\qquad
- \frac1{s^r}\sum_t \frac{R(t)^2}{L_\gamma(R(t))}
-       \gg \LL_\gamma(s)\qquad(0\le\gamma\le1).
-\]
-\end{prop}
-\begin{proof}
-Fix an integer $D>2(r+1)$. Start with the largest power of two $k_1\le cs$
-and, while $m_j^D\le s$, take the largest power of two $k_{j+1}\le s/m_j^D$.
-Then $m_j^D\le m_{j+1}<2m_j^D$.
-In particular $\log m_j\asymp D^j$ and there are
-$J\asymp\log\log s$ levels. The bound for $C$ follows from
-\cref{thm:packing} since every score is at least $\eta=\delta/K$.
-
-If $C>(\log\log s)^2$, the second claim follows from $R\le s^r$,
-since $C/L_\gamma(s^r)$ then dominates $\LL_\gamma(s)$.
-Otherwise let $j_0=\lceil\log J\rceil$. For $j_0\le j\le J$,
-$m_j$ exceeds any fixed power of $J$ once $s$ is large enough.
-By \cref{lem:shell}, $I_{m_j}\ge\eta/2$. These frequency regions
-are disjoint by the choice of $D$.
-
-For a threshold $u$ write
-\[
- F(u)=s^{-r}\sum_{t:\,R(t)\le u} R(t)^2,\qquad
- H_j=2C m_j^{r(r+1)/2}.
-\]
-Discarding counts above $H_j$ costs at most
-$\sum_{R>H_j}R\le Cs^r/H_j$ in Fourier supremum norm.
-On each of the regions for $j_0\le i\le j$,
-$|\wh R|=s^r h^{r/2}\ge 2Cs^r/H_j$.
-By Parseval applied to the retained counts,
-\[
- F(H_j)\ge\tfrac14\sum_{i=j_0}^j I_{m_i}\ge\tfrac{\eta}{8}(j-j_0+1).
-\]
-Put $\lambda_j=1/L_\gamma(H_j)$. Sum by parts, grouping the counts
-up to the first threshold together. The weighted moment divided by $s^r$
-is at least
-\[
- \lambda_J F(H_J)+\sum_{j=j_0}^{J-1}(\lambda_j-\lambda_{j+1})F(H_j)
- \ \ge\ \tfrac{\eta}{8}\sum_{j=j_0}^J\lambda_j
- \ \gg\ \sum_{j=j_0}^J\frac{1}{j(\log j)^\gamma}.
-\]
-Here $\log H_j\ll D^j$ for $j\ge j_0$. By integral comparison the last
-sum has order $\LL_\gamma(s)$, including at $\gamma=1$, when
-$\log\log J-\log\log j_0\sim\log\log J$.
-\end{proof}
-
-For the lower bounds in \cref{thm:bases} take
-$P=A\cap[1,\lfloor X/r\rfloor]$. Coverage gives $s^r\gg X$.
-All $r$-sums from $P$ are at most $X$. Their counts are dominated by
-$f_{r,A}$, and $t^2/L_\gamma(t)$ is increasing for $0\le\gamma\le1$
-by differentiation. This proves \eqref{eq:loglog} and \eqref{eq:weighted}.
-In particular, taking $X=\lfloor\exp(1/\varepsilon)\rfloor$ and using
-$f_{r,A}(n)\le X^{r-1}$ for $n\le X$ gives
-\[
- \sup_{X\ge1} X^{-1}\sum_{n\le X} f_{r,A}(n)^{2-\varepsilon}
-      \gg \log(1/\varepsilon)\qquad(\varepsilon\downarrow0).
-\]
-
+\input{predictions}
 \input{construction}
 \input{references}
 \end{document}

@@ -1,0 +1,24 @@
+q 5 | good shifts 100 | pair range 0 4 | largest triple 2
+  exhaustive third coordinates 3125 | holes range 32 70
+q 7 | good shifts 294 | pair range 0 8 | largest triple 4
+q 11 | good shifts 1210 | pair range 4 12 | largest triple 4
+q 13 | good shifts 2028 | pair range 4 16 | largest triple 4
+  selection | n 15 | G 162 | P 42 | residual edges 2 | A 2130 | B 6552 | holes 770
+  selection | n 10 | G 74 | P 0 | residual edges 16 | A 754 | B 2000 | holes 1088
+q 49 | good shifts 63 | pair range 36 60 | largest triple 4
+   line | holes 2352 | excess 0 | good pairs G0 0 | M 49
+   curve | holes 59976 | excess 57575 | good pairs G0 0 | M 1
+   column+curve | holes 38763 | excess 36385 | good pairs G0 1150 | M 24
+   one off | holes 4613 | excess 2259 | good pairs G0 94 | M 48
+   random | holes 43794 | excess 41410 | good pairs G0 2284 | M 2
+  selection | n 58 | G 2452 | P 792 | residual edges 4 | A 151810 | B 527778 | holes 38704
+  selection | n 39 | G 1440 | P 0 | residual edges 40 | A 66208 | B 181218 | holes 53603
+q 53 | good shifts 64 | pair range 36 64 | largest triple 4
+   line | holes 2756 | excess 0 | good pairs G0 0 | M 53
+   curve | holes 75790 | excess 72981 | good pairs G0 0 | M 1
+   column+curve | holes 48721 | excess 45937 | good pairs G0 1350 | M 26
+   one off | holes 5417 | excess 2659 | good pairs G0 102 | M 52
+   random | holes 55481 | excess 52691 | good pairs G0 2698 | M 1
+  selection | n 63 | G 2932 | P 922 | residual edges 2 | A 193342 | B 648932 | holes 48194
+  selection | n 42 | G 1684 | P 0 | residual edges 38 | A 84752 | B 233806 | holes 68047
+PASS stability

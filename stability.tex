@@ -1,0 +1,392 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.9]{sourcesanspro}
+\usepackage{microtype,xcolor,booktabs,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17314A}
+\definecolor{sea}{HTML}{10635F}
+\usepackage[unicode,colorlinks=true,citecolor=sea,urlcolor=sea,linkcolor=sea,
+  pdftitle={Near-covering by a signed cubic moment curve and an arbitrary third set},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.6pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Signed cubic moment curves}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheoremstyle{main}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\crefname{prop}{Proposition}{Propositions}
+\Crefname{prop}{Proposition}{Propositions}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\wh}{\widehat}
+\newcommand{\sz}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eb}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\mom}{\mathcal M}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\score}{\mathcal T}
+\newcommand{\cp}{\mathcal C}
+\newcommand{\db}{\mathcal D}
+\newcommand{\rptr}{\mathcal R}
+\newcommand{\commentary}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\ds}{D^\circ}
+\newcommand{\Ex}{\mathcal S}
+\newcommand{\theday}{23 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192 \quad / \quad FINITE MODEL}\\[11pt]
+{\LARGE\bfseries\color{ink}Near-covering by a signed cubic moment curve\\[3pt]
+and an arbitrary third set}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small\theday\quad$\cdot$\quad Supplement for review}
+\end{center}
+\begin{abstract}
+Let $C=\{(t,t^2,t^3):t\in\F_q\}$ in characteristic greater than three.
+For a set $E$ of $q$ points, $C-C+E$ covers a proportion tending to one
+of $\F_q^3$ precisely when one vertical line contains all but $o(q)$ points
+of $E$. We give a finite stability estimate with an asymptotically sharp
+coefficient near equality. If $E$ has third additive energy $O(q^3)$,
+at least $(1/6-o(1))q^3$ points are missed. More generally, for such
+energy and $|E|/q\to\lambda$, near-coverage requires
+$\lambda\ge(1+\sqrt7)/3$. These restrictions concern one mixed sum
+in a finite model for the order-three basis problem.
+\end{abstract}
+
+\section{Results and scope}
+Let $q$ be a prime power of characteristic greater than three. Put
+\[
+ G=\F_q^3,\qquad c(t)=(t,t^2,t^3),\quad C=c(\F_q),\qquad
+ D=C-C,\quad \ds=D\setminus\{0\}.
+\]
+For $E\subset G$ write $n=|E|$ and $H=q^3-|D+E|$. A vertical line
+fixes the first two coordinates. Write $m_{ab}$ for the number of
+points of $E$ above $(a,b)$ and set
+\[
+ M=\max_{a,b} m_{ab},\qquad \Delta=q-M,\qquad
+ T_0=n^2-\sum_{a,b}m_{ab}^2 .
+\]
+Thus $T_0$ counts ordered pairs of centers with distinct projections.
+In asymptotic statements $q\to\infty$ through the indicated fields.
+
+\begin{theorem}[Stability]\label{thm:stab}
+If $n=q\ge49$, then
+\begin{equation}\label{eq:stab}
+ \frac{\Delta q^2}{2560}\le H-(q^2-q)\le\Delta(q^2-q+1).
+\end{equation}
+In this case $H=o(q^3)$ if and only if $\Delta=o(q)$, and then
+$H-(q^2-q)=\Delta q^2+O(\Delta q+\Delta^2 q)$.
+\end{theorem}
+
+\begin{theorem}[Arbitrary centers]\label{thm:density}
+For any fixed $\Lambda>0$, uniformly for $n\le\Lambda q$,
+\begin{equation}\label{eq:density}
+ H\ \ge\ q^3-n(q^2-q+1)+\frac{qT_0}{2+4n/q}-O_\Lambda(q^{8/3}).
+\end{equation}
+If $E_3(E)=\sum_{z\in G}(\ind_E*\ind_E*\ind_E)(z)^2=O(q^3)$
+and $n/q\to\lambda<\infty$, then
+\begin{equation}\label{eq:lim}
+ H/q^3\ge 1-\lambda+\frac{\lambda^2}{2+4\lambda}-o(1).
+\end{equation}
+\end{theorem}
+
+In particular at $\lambda=1$ the limiting lower bound is $1/6$.
+Solving the quadratic inequality in \eqref{eq:lim} shows that
+$H=o(q^3)$ requires $\lambda\ge(1+\sqrt7)/3$ under the energy hypothesis.
+Vertical lines attain $H=q^2-q$ for $n=q$, but their energy is $q^5$.
+
+\commentary{Connection to the basis question}
+Erd\H os~\cite{Erdos} asked whether there are additive bases of each
+order $r$ with linear cumulative second moment of their ordered
+representation counts. One approach in order three seeks three sets
+of size $O(q)$ in $\F_q^3$ with third energies $O(q^3)$ and very few
+missing mixed sums, first for prime $q$. The relevance of digit models
+and the transfer of power-saving exceptions are discussed in~\cite{Davis}.
+By Newton's identities $E_3(C)\le6q^3$, so a tempting pair of inputs is
+$C,-C$. The remaining input here has no algebraic restriction.
+
+The signed-translate results of Davis and OpenAI Codex~\cite{Signed}
+and the affine-image results of L\'opez Sanz~\cite{Affine} address
+simultaneous gaps for many triples of structured inputs. We fix the
+first two sets and consider just one sum with an arbitrary third set.
+Our bounds leave open larger fixed multiples of $q$, unions of mixed
+sums and the unrestricted integer problem~\cite{Catalogue}.
+
+\section{The intersection calculations}
+For $u\ne v$ the first two coordinates of $c(u)-c(v)$ are
+$x=u-v$ and $y=x(u+v)$. They determine $u,v$ uniquely, and
+\begin{equation}\label{eq:graph}
+ \ds=\{(x,y,F(x,y)):x\ne0,\ y\in\F_q\},
+ \qquad F(x,y)=(x^3+3y^2/x)/4 .
+\end{equation}
+Thus $D$ is a graph on its projection, including its point at zero,
+and $|D|=q^2-q+1$. Call an ordered pair of centers \emph{good} if its
+difference is nonvertical and lies outside $D$.
+
+\begin{lemma}\label[lemma]{lem:intersection}
+At a good pair of centers two translates of $\ds$ intersect in
+$q+O(\sqrt q)$ points, between $q/2$ and $2q$ for $q\ge49$.
+The intersection meets a translate at any third distinct center
+in at most four points.
+\end{lemma}
+\begin{proof}
+Translate the centers to $0$ and $(a,b,d)$. We need $x\ne0,a$ and
+$F(x,y)-F(x-a,y-b)=d$. If $a=0$ then $b\ne0$ and
+$y=b/2+2dx/(3b)$, giving $q-1$ points. Otherwise put
+\[
+ v=b/a,\qquad w=x(x-a),\qquad
+ \eta=(4d/a-a^2-3v^2)/3 .
+\]
+Clearing denominators and completing the square gives
+\begin{equation}\label{eq:square}
+ (y-vx)^2=w(w-\eta).
+\end{equation}
+Here $\eta\ne0$ by goodness and \eqref{eq:graph}. For the quadratic
+character $\chi$ with $\chi(0)=0$, the count is
+\begin{align*}
+ \sum_{w\ne0}(1+\chi(a^2+4w))(1+\chi(w(w-\eta)))
+   &=q-3+\sum_{w\in\F_q}\chi((a^2+4w)w(w-\eta)).
+\end{align*}
+Indeed $\sum_w\chi(w(w-\eta))=-1$ since $z^2=w(w-\eta)$ is equivalent
+to $(2w-\eta-2z)(2w-\eta+2z)=\eta^2$, with $q-1$ solutions.
+For three distinct roots the last character sum has modulus at most
+$2\sqrt q$ by Hasse's theorem~\cite[Theorem 7.3]{Hasse} on the
+elliptic curve with this cubic as right hand side and one point at
+infinity. For $\eta=-a^2/4$ the sum is $-\chi(\eta)$.
+Now $q-3-2\sqrt q\ge q/2$ for $q\ge49$. The upper bound $2q$
+also follows from the quadratic equation in $y$.
+
+A nonzero vertical third center gives an empty intersection.
+Distinct line equations from $a=0$ meet at most once, since their
+intercept and slope determine the center. Substituting a line into
+\eqref{eq:square} leaves a quartic with nonzero leading coefficient.
+For two nonzero first coordinates, subtract the two equations of
+form \eqref{eq:square}. The second may have $\eta'=0$.
+The terms $y^2$ and $x^4$ cancel, and all remaining terms
+are divisible by $x$. Dividing by $x\ne0$ leaves $Ly+P(x)=0$ with $\deg P\le2$.
+If $L\ne0$, substitution leaves a polynomial of degree at most four.
+It is nonzero since the first right hand side has a simple zero at
+$x=0$, so cannot be a square. If $L=0$, then $P$ is nonzero since
+the coefficients of $xy,x^3,x^2$ in the original equation in turn
+determine $v,a,\eta$ and hence the center. There are at most two
+choices of $x$ and two of $y$ for each.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:neighbors}
+Call translates of $C$ and $-C$ curves and say two points are neighbors
+if their difference lies in $\ds$. A point outside a curve has at most
+two neighbors on it. For fixed $e$ label each neighbor by $(u,v)$ when
+it is $e+c(u)-c(v)$. Distinct neighbors have distinct projections.
+Two labeled points form a good pair if their labels have different first
+entries and different second entries.
+Every row and every column of labels lies on a curve.
+\end{lemma}
+\begin{proof}
+The first three power sums recover a multiset of three field elements
+by Newton's identities. The characteristic assumption permits division
+by $2$ and $3$. Thus if $z=c(a)+c(b)-c(d)\notin C$, the unordered
+multiset $\{a,b\}$ and $d$ are unique. In fact equality with another
+such expression gives
+$\{a,b,d'\}=\{a',b',d\}$ as multisets. Since $d\notin\{a,b\}$,
+necessarily $d=d'$. This proves the external degree bound after a
+translation and possibly a negation, since $D=-D$.
+
+The graph formula gives distinct projections. If two labels $(u,v)$,
+$(u',v')$ with $u\ne u'$ and $v\ne v'$ gave neighboring points,
+we would have $\{u,v',t\}=\{v,u',s\}$ for some $t,s$.
+The first two entries on the two sides have disjoint supports, which
+is impossible even with multiplicities. Fixing $u$ or $v$ yields a
+translate of $-C$ or $C$, respectively.
+\end{proof}
+
+\section{Stability at the cardinality threshold}
+Write $r_z=|\{e\in E:z-e\in\ds\}|$ and
+$\Ex=\sum_z(r_z-1)_+$. By counting the union of translates, then adding
+at most $n$ new points for zero,
+\begin{equation}\label{eq:excess}
+ H\ge q^3-n(q^2-q+1)+\Ex .
+\end{equation}
+Let $G_0$ denote the number of ordered good pairs. Suppose in this section
+that $n=q\ge49$. At $z$, let $L_z$ count ordered good pairs both
+representing $z$ via $\ds$. By \cref{lem:intersection},
+\[
+ \sum_z L_z\ge qG_0/2,\qquad
+ \sum_z L_z r_z\le(4q+4(q-2))G_0\le 10q G_0 .
+\]
+Here the two original centers contribute at most $4q$ per pair and
+each other center contributes at most four. Since
+$L_z\le r_z(r_z-1)$, Cauchy--Schwarz on positive $r_z$ gives
+\[
+ (\sum_z L_z)^2\le
+ \left(\sum_{r_z>0} L_z/r_z\right)\left(\sum_z L_z r_z\right)
+ \le 10qG_0\Ex,\qquad \Ex\ge qG_0/40,
+\]
+including $G_0=0$. A second estimate applies if $m$ centers lie on
+a curve. Put it in the form $C$. For each pair of distinct parameters
+$\{a,b\}$ among the $m$, the $q-2$ points $c(a)+c(b)-c(d)$,
+$d\notin\{a,b\}$, have two representations. None lies in $C$, by
+uniqueness of unordered two-sums. They are distinct across all choices
+by signed uniqueness in \cref{lem:neighbors}. Thus
+$\Ex\ge\binom m2(q-2)$.
+
+If $M\ge q/2$, every center off a largest vertical line has at most one
+neighbor on it by \eqref{eq:graph}. Hence
+$G_0\ge2\Delta(M-1)\ge\Delta q/2$. Otherwise
+$T_0\ge q^2-Mq>q^2/2$. If $G_0\ge q^2/64$ we already have
+$\Ex\ge q^3/2560$. If not, some center has $N\ge3q/8$ neighbors since
+there are $T_0-G_0$ ordered neighbor pairs. Let $m$ be the largest row
+or column size among these labels. By \cref{lem:neighbors},
+$G_0\ge N(N-2m+1)$, whence $m\ge q/8$. The curve estimate yields
+$\Ex\ge q^3/512$ for $q\ge49$. Together with \eqref{eq:excess}
+this proves the lower bound of \cref{thm:stab}.
+
+The translates of $D$ centered on a vertical line are pairwise disjoint.
+Keeping $M$ of them proves the upper bound. To quantify the loss near
+equality, let $L$ be a largest such line. With all $q$ centers in $L$ the
+uncovered points lie in the plane whose first coordinate is that of $L$,
+by \eqref{eq:graph}. Removing the $\Delta$ missing centers leaves
+$\Delta$ further disjoint translates uncovered. Each off-line center
+covers at most $q$ points in that plane and at most $2q$ points in each
+missing translate. The latter follows from the same line or quadratic
+calculation as before, allowing $\eta=0$ and adding at most two points
+for zero to $2(q-2)$ in the quadratic case. Consequently
+\[
+ 0\le q^2-q+\Delta(q^2-q+1)-H\le\Delta(q+2q\Delta).
+\]
+This proves the remaining assertions of \cref{thm:stab}.\hfill$\square$
+
+\section{The density bound}
+We return to $n\le\Lambda q$. Constants in this section may depend on
+$\Lambda$. We count selected pairs of representations to avoid
+concentrating the count on targets of high multiplicity.
+
+\subsection{Separating the curves}
+While a curve contains at least $\sqrt q$ remaining centers, remove
+all remaining centers on that curve as a set $K_i$ of size $k_i$.
+There are $O(\sqrt q)$ such sets. Each point left after removing $K_i$
+has at most two neighbors in $K_i$, by \cref{lem:neighbors}.
+Ordered neighbor pairs between different parts, including the final
+remainder, therefore number $O(q^{3/2})$.
+
+In the remainder $U$ let $d_e$ be the number of neighbors of $e$ in $U$.
+Every row and column has size less than $\sqrt q$. Thus at most
+$2qd_e$ ordered triples of distinct neighbors lie in a single row or
+column. Any other such triple contains a good pair, since three distinct
+labels pairwise sharing a row or column must all share the same row or
+all share the same column. By \cref{lem:intersection} each such triple
+has at most four common neighbors. Double counting gives
+\[
+ \sum_{e\in U}d_e(d_e-1)(d_e-2)
+ \le 2q\sum_{e\in U}d_e+4n^3=O(q^3).
+\]
+Hence $\sum d_e^3=O(q^3)$ and $\sum d_e=O(q^{5/3})$ by H\"older.
+Every distinct pair within $K_i$ is a neighbor pair. Writing
+$P_0=\sum_i k_i(k_i-1)$, we conclude
+\begin{equation}\label{eq:decomp}
+ 0\le T_0-G_0-P_0=O(q^{5/3}).
+\end{equation}
+
+\subsection{Selecting intersections}
+At each target $z$, select all ordered good pairs of centers representing
+it via $\ds$. Also select the following pairs within each $K_i$.
+By a common translation and sign applied to centers and targets, put the
+containing curve in the form $C$. For each ordered pair $c(a),c(b)$ of
+distinct centers in the part, select it at precisely the $q-2$ targets
+\[
+ z=c(a)+c(b)-c(d),\qquad d\notin\{a,b\}.
+\]
+Both centers represent $z$ via $\ds$. The selections are disjoint
+as ordered pairs of centers. Let $L_z$ now count all selected pairs
+at $z$ and set $A_1=\sum_z L_z$, $B_1=\sum_z L_z r_z$.
+By \cref{lem:intersection} and \eqref{eq:decomp},
+\[
+ A_1=q(G_0+P_0)+O(q^{5/2})=qT_0+O(q^{8/3}).
+\]
+The good pairs contribute at most $(2q+4n)G_0+O(q^{5/2})$ to $B_1$,
+by counting the original two centers and then all possible third centers.
+
+For a selected pair in a part, the two original centers contribute
+$2(q-2)$. For a third center $y$ in the transformed coordinates set
+$y'=c(a)+c(b)-y$. The condition $z-y\in\ds$ means $y'-c(d)\in\ds$.
+If $y'\notin C$, there are at most two choices of $d$ by
+\cref{lem:neighbors}. If $y'\in C$, then $y\notin C$ by uniqueness of
+unordered two-sums, since it is a third center. For each such $y$ write
+$y'=c(t)$. Then $y=c(a)+c(b)-c(t)\notin C$, so signed uniqueness
+determines the unordered pair $\{a,b\}$.
+Thus there are at most $2n$ exceptional choices of ordered pair and
+third center per removed part. At a cost of at most $q$ per exception,
+all exceptions contribute $O(q^{5/2})$. These parts contribute at most
+$(2q+2n)P_0+O(q^{5/2})$ altogether. Using $G_0+P_0\le T_0$ gives
+\[
+ B_1\le (2+4n/q)qT_0+O(q^{5/2}).
+\]
+
+Finally put $b=2+4n/q$. For $u>0$, $1/u\ge2/b-u/b^2$. Since
+$L_z\le r_z(r_z-1)$, this gives
+\[
+ \Ex\ge\sum_{r_z>0}L_z/r_z
+ \ge 2A_1/b-B_1/b^2\ge qT_0/b-O(q^{8/3}).
+\]
+Substitution in \eqref{eq:excess} proves \eqref{eq:density}.
+Three-term sums on a largest vertical fiber occupy at most $q$ points,
+so $E_3(E)\ge M^6/q$ by Cauchy--Schwarz. Under the energy hypothesis
+$M=O(q^{2/3})$ and $\sum m_{ab}^2\le nM=O(q^{5/3})$.
+This gives \eqref{eq:lim} and finishes \cref{thm:density}.\hfill$\square$
+
+\section*{Verification and disclosure}
+The accompanying standard-library Python program enumerates
+intersections directly in small fields and checks selected examples
+in $\F_{49}$ and $\F_{53}$. The proofs do not depend on these tests.
+Juan Camilo Osorio Oviedo is the submitter of the related main note.
+OpenAI Codex (GPT-6) developed and wrote this supplement and its code.
+Separate GPT-6 agents examined the arguments. No independent human
+review or formal verification is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Erdos}
+P.~Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey of problems in combinatorial number theory}.
+\emph{Annals of Discrete Mathematics} \textbf{6} (1980), 89--115,
+p.~99, question (10).
+\bibitem{Catalogue}
+T.~F. Bloom, \href{https://www.erdosproblems.com/1192}{Erd\H os Problem 1192}.
+See also the \href{https://erdosproblemaday.com/problem/1192}{submission tracker}.
+\bibitem{Davis}
+OpenAI Codex and C.~Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/98d50f2adf8efea92fd6b48e3e868e08827f21cc/research/erdos-1192-square-mean-bases/VECTOR-TRANSFERS.md}{Transferring almost-coverings of coordinate groups}.
+Research notes, 2026.
+\bibitem{Signed}
+OpenAI Codex and C.~Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/signed/}{The number of signed translates needed to cover a group}.
+Research notes, 2026.
+\bibitem{Affine}
+L.~L\'opez Sanz,
+\href{https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c/supplement.tex}{Sums of independently transformed cubic moment curves}.
+Research notes, 2026.
+\bibitem{Hasse}
+A.~Sutherland,
+\href{https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/5e4e3bd15c9a81db2ac186628da095bf_MIT18_783S21_notes7.pdf}{Hasse's theorem and point counting}.
+MIT 18.783, Spring 2021, Lecture~7, Theorem~7.3.
+\end{thebibliography}
+\end{document}

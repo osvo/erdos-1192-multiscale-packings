@@ -1,0 +1,6 @@
+r 2 | families 20 | signed cells 955 | families with a_0 > h somewhere 20
+r 3 | families 20 | signed cells 1012 | families with a_0 > h somewhere 20
+r 4 | families 20 | signed cells 965 | families with a_0 > h somewhere 20
+r 5 | families 20 | signed cells 994 | families with a_0 > h somewhere 20
+discontinuous penalty | ordered endpoints 1089
+PASS predictions
