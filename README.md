@@ -2,7 +2,7 @@
 
 **Partial results on [Erdős problem 1192](https://erdosproblemaday.com/problem/1192).** The question for arbitrary bases remains open.
 
-[Revised paper, 11 pages](paper.pdf) · [Supplement, 5 pages](stability.pdf) · [Research notes](RESEARCH.md) · [Exact finite checks](checks)
+[Revised paper, 11 pages](paper.pdf) · [Signed curves, 5 pages](stability.pdf) · [Polynomial families of lines, 11 pages](surfaces.pdf) · [Research notes](RESEARCH.md) · [Exact finite checks](checks)
 
 **Correction to the first version, 23 December 2026.** The first manuscript missed [Lidia López Sanz, *Partitions, repeated summands and the mean square of an additive basis*](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c/partitions.tex), in a [commit dated 22 December](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/commit/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c). Her prediction theorem implies the unweighted lower bound of Theorem 2, even with just one piece repeated. She also treated intermediate partition sizes. We withdraw any implication of priority for those results. [Details of the implication](RESEARCH.md#prior-work-correction).
 
@@ -40,6 +40,20 @@ $$
 
 Thus at $\lambda=1$ at least $1/6-o(1)$ of the space is missed. Near-coverage requires $\lambda\ge(1+\sqrt7)/3$. This concerns one mixed sum. It leaves open unions of different sums and sets with larger fixed density constants.
 
+## A family with two planar parameters and one free scalar
+
+The [second supplement](surfaces.pdf) studies translates of the following sets in $\mathbb F_q^9$. Here $X$ ranges over a plane, $u$ over the field, and the symmetric matrix contributes three coordinates.
+
+$$
+\left\{(\lambda X,\lambda XX^{\mathsf{T}},u,uX+g(X),\alpha(X)u+f(X))\right\}.
+$$
+
+The weight $\lambda$ is nonzero. For degrees bounded by $D\ge3$ and characteristic greater than $4D+6$, every piece spanning the ambient affine space has third energy $O_D(q^9)$. Every other piece has third energy at least $q^{10}$.
+
+A test is a translated sum of three pieces. **Theorem 2** of the supplement gives at least $q^9/(4\cdot18^m)$ missed points for $m\le c_D\log q$ compatible tests on spanning pieces, for all sufficiently large $q$. Compatibility concerns only tests in which the three tags $\alpha$ are one identical affine function. Among those tests with the same total weight and the same translation of the first five coordinates, the products of the three weights must have the same quadratic character.
+
+For unions whose triples are compatible, complete coverage needs order $(\log q)^{1/3}$ pieces, order $q^3(\log q)^{1/3}$ points and order $q^9(\log q)^2$ third energy. Translates of the single piece with $\lambda=1$, $\alpha=g=0$ and $f(x,y)=x^3$ attain all three orders. The final corollary treats nine base-$p$ digits. The proof uses the [hyperplane sieve of López Sanz](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c/sections.tex). See also the earlier [energy threshold for polynomial graphs of Codex and Davis](https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/proof/).
+
 ## Reproduce the finite checks
 
 Run from the repository root with Python 3.10 or later. Only the standard library is needed.
@@ -50,19 +64,22 @@ python -B checks/construction.py
 python -B checks/moment_controls.py
 python -B checks/predictions.py
 python -B checks/stability.py
+python -B checks/surfaces.py
+python -B checks/offset_ranks.py
 ```
 
-Compare with the [first three outputs](checks/output.txt), the [prediction checks](checks/predictions-output.txt) and the [finite geometry checks](checks/stability-output.txt), produced using Python 3.13. The exploratory maps print coverage and energy. The four other programs finish with a PASS line. The randomized tests have fixed seeds. Comparisons use integers and fractions, including rational enclosures for fractional powers. The proofs are independent of the computations.
+Compare with the [first three outputs](checks/output.txt), the [prediction checks](checks/predictions-output.txt), the [signed-curve checks](checks/stability-output.txt), the [triangle and energy checks](checks/surfaces-output.txt) and the [offset ranks](checks/offset_ranks-output.txt), produced using Python 3.13. The exploratory maps print coverage and energy. The other programs finish with a PASS line. The randomized tests have fixed seeds. Comparisons use integers and fractions, including rational enclosures for fractional powers. The proofs are independent of the computations.
 
 For a local build with TeX Live and latexmk, including the New TX and Source Sans Pro fonts, run
 
 ```sh
 latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=build paper.tex
 latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=build stability.tex
+latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=build surfaces.tex
 ```
 
-The [main source](paper.tex) includes [predictions.tex](predictions.tex), [construction.tex](construction.tex) and [references.tex](references.tex). The [supplement source](stability.tex) is standalone. Local PDF metadata can vary. The SHA-256 values of the published files are recorded in [SHA256SUMS](SHA256SUMS).
+The [main source](paper.tex) includes [predictions.tex](predictions.tex), [construction.tex](construction.tex) and [references.tex](references.tex). The sources for [signed curves](stability.tex) and [polynomial families of lines](surfaces.tex) are standalone. Local PDF metadata can vary. The SHA-256 values of the published files are recorded in [SHA256SUMS](SHA256SUMS).
 
 ## Authorship and review
 
-Juan Camilo Osorio Oviedo is the submitter of the first version. This revision and supplement are posted here for review. OpenAI Codex (GPT-6) developed the arguments, wrote the manuscripts and programs, and ran the tests. Separate GPT-6 agents reviewed the mathematics adversarially. No independent human review, proof-assistant certification, or exhaustive priority claim is implied.
+Juan Camilo Osorio Oviedo is the submitter of the first version. The revision and both supplements are posted here for review. OpenAI Codex (GPT-6) developed the arguments, wrote the manuscripts and programs, and ran the tests. Separate GPT-6 agents reviewed the mathematics adversarially. No independent human review, proof-assistant certification, or exhaustive priority claim is implied.

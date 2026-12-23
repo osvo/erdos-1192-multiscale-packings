@@ -1,0 +1,888 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.9]{sourcesanspro}
+\usepackage{microtype,xcolor,booktabs,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17314A}
+\definecolor{sea}{HTML}{10635F}
+\usepackage[unicode,colorlinks=true,citecolor=sea,urlcolor=sea,linkcolor=sea,
+  pdftitle={Third energy and coverage for polynomial families of lines over a plane},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.6pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Polynomial families of lines}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheoremstyle{main}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\crefname{prop}{Proposition}{Propositions}
+\Crefname{prop}{Proposition}{Propositions}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\wh}{\widehat}
+\newcommand{\sz}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eb}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\mom}{\mathcal M}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\score}{\mathcal T}
+\newcommand{\cp}{\mathcal C}
+\newcommand{\db}{\mathcal D}
+\newcommand{\rptr}{\mathcal R}
+\newcommand{\commentary}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\ds}{D^\circ}
+\newcommand{\Ex}{\mathcal S}
+\newcommand{\theday}{23 December 2026}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\Aa}{\mathbb A}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\minus}{\smallsetminus}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\kbar}{\overline{\mathbb F}_q}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\coef}[1]{[\,#1\,]}
+\newcommand{\pii}{\boldsymbol{\pi}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192 \quad / \quad FINITE MODEL}\\[11pt]
+{\LARGE\bfseries\color{ink}Third energy and coverage for polynomial\\[3pt]
+families of lines over a plane}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small\theday\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+We study $q^3$-point sets in $\F_q^9$ with a line of possible outputs
+over each point of a plane. The first five coordinates record first
+and second moments. At bounded degree and in sufficiently large
+characteristic, a piece has third additive energy $O(q^9)$ exactly in
+the full affine span regime. In a collection with compatible determinant
+signs, three-fold coverage requires at least order $(\log q)^{1/3}$
+such pieces. This order is attained, as are the corresponding lower
+bounds on size and energy. We prove a rigidity statement for the
+hyperplanes obtained from both components of a family of triangles.
+We then use the hyperplane sieve of L\'opez Sanz. The restrictions apply
+to one model of order three. The existence question for arbitrary
+additive bases remains open.
+\end{abstract}
+
+\section{The problem and the finite model}
+
+For an additive basis $A$ of order $r$, let $f_{r,A}(n)$ count ordered
+representations with repetition. Erd\H os \cite{Erdos,Catalogue} asks
+whether for every $r\ge2$ some such basis represents every sufficiently
+large integer and satisfies $\sum_{n\le x} f_{r,A}(n)^2=O_r(x)$.
+Ruzsa settled order two \cite{Ruzsa}. A possible step towards order
+three is to find finite sets of small third energy whose mixed sums
+cover almost all of a group of the critical size \cite{Transfer}.
+Here a free parameter on a line makes three of the output conditions
+linear once the underlying points have been chosen.
+
+Fix an integer $D\ge3$. Let $q$ be a prime power of characteristic
+$p>B=4D+6$. Use column vectors $X=(x,y)\tr$, and write
+\[
+ \mathcal V=\F_q^2\times\Sym_2(\F_q)\times\F_q\times\F_q^2\times\F_q .
+\]
+A symmetric matrix is recorded by its three distinct entries. A
+\emph{piece} is a translate of
+\begin{equation}\label{eq:piece}
+ P(\lambda,\alpha,f,g)=
+ \big\{(\lambda X,\lambda XX\tr,u,uX+g(X),\alpha(X)u+f(X)):
+                  X\in\F_q^2,\ u\in\F_q\big\},
+\end{equation}
+where $\lambda\ne0$, the \emph{tag} $\alpha$ and the offset $f$ are
+scalar polynomials, $g$ has two polynomial components, and all these
+polynomials have total degree at most $D$. Write $E_3(P)$ for the
+number of pairs of ordered triples in $P$ with equal sum. All logarithms
+are natural. Implicit constants below can depend on $D$.
+
+\begin{theorem}[Energy]\label{th:energy}
+Every piece has $q^3$ points. If it affinely spans $\mathcal V$, then
+$E_3(P)\ll_D q^9$. Otherwise $E_3(P)\ge q^{10}$. Failure to span occurs
+precisely when $\alpha(X)=a+L_0 X$ is affine and $f-L_0g$ has degree
+at most two, including the zero polynomial.
+\end{theorem}
+
+A \emph{test} is the sum of three pieces with any additional translation.
+Combine the translations and write the first five coordinates of their
+total as $(S_0,T_0)$. Put $s=\sum_{i=1}^3\lambda_i$ and let $\chi$
+denote the quadratic character. A test is \emph{fixed} if its three
+tags are one and the same affine polynomial. For a fixed test record
+\begin{equation}\label{eq:sign}
+ (s,S_0,T_0)\qquad\text{and}\qquad
+ \sigma=\chi(\lambda_1\lambda_2\lambda_3).
+\end{equation}
+A list is \emph{compatible} if fixed tests with the same record
+$(s,S_0,T_0)$ have the same sign. This is automatic if, within each
+fixed test, the three weights are equal, since then $\sigma=\chi((s/3)^3)$.
+There is no sign condition on any of the other tests.
+
+\begin{theorem}[Simultaneous gaps]\label{th:gaps}
+For all sufficiently large $q$ in the indicated characteristic, any
+compatible list of $1\le m\le c_D\log q$ tests using affinely spanning
+pieces misses at least
+\[
+                  \frac{q^9}{4\cdot18^m}
+\]
+points of $\mathcal V$. One can take $c_D=(128B\log(2B))^{-1}$.
+\end{theorem}
+
+\begin{corollary}[Sharp orders]\label[corollary]{cor:orders}
+Let $A$ be a union of $\ell$ affinely spanning pieces whose unordered
+triples, with repetition, form a compatible list. If $3A=\mathcal V$,
+then
+\[
+ \ell\gg_D(\log q)^{1/3},\qquad
+ |A|\gg_D q^3(\log q)^{1/3},\qquad E_3(A)\gg_D q^9(\log q)^2.
+\]
+All three orders can be achieved simultaneously by translates of
+$P(1,0,x^3,0)$.
+\end{corollary}
+
+\commentary{Relation to prior work}
+L\'opez Sanz \cite{Sections} proved a sieve for hyperplanes missing
+a union of curves and applied it to two columns on a common direction
+in a twelve-dimensional space. We use her sieve, the translate
+argument and the passage to integer digits from that work and its
+references. For order three over prime fields, Codex and Davis
+\cite{Graph} already showed that one nonquadratic coordinate is
+necessary and can suffice for the energy bound on polynomial graphs.
+For instance $P(1,0,x^3,0)$ has three input coordinates, five quadratic
+coordinates and a cubic. We classify all pieces in \eqref{eq:piece},
+including those with more than one nonquadratic coordinate, and study
+their coverage. Our model has a two-dimensional parameter space, a
+single scalar on each line, and a symmetric moment matrix. The main
+points specific to \eqref{eq:piece} are the interpolation and offset
+calculations in \cref{sec:tags,sec:offsets}, the simultaneous determinant
+test, and the energy analysis including collinear triangles. The sign
+condition in \eqref{eq:sign} is a restriction on the theorem. We do
+not know whether incompatible tests can give a bounded covering.
+
+\section{The first five coordinates and the two families of triangles}
+\label{sec:gram}
+
+In one test subtract its total translation from the target. Write the
+result as $(S,T,h_0,H,h_3)$. Put $\Lambda=\operatorname{diag}
+(\lambda_1,\lambda_2,\lambda_3)$, $\one=(1,1,1)\tr$, and
+$\ang{v}{w}=v\tr\Lambda w$. The first five conditions on the three
+planar points $X_i$ say exactly that
+\begin{equation}\label{eq:gram}
+ N=\begin{pmatrix}s&S\tr\\ S&T\end{pmatrix}=M\tr\Lambda M,\qquad
+ M_{i,*}=(1,X_i\tr).
+\end{equation}
+When $\det N\ne0$, the triangle is noncollinear and
+$\chi(\det N)=\sigma$ is necessary, with the sign defined by the
+weights even for a nonfixed test. Given the triangle, the values
+$u_i$ are determined uniquely by the scalar $h_0$ and the vector $H$.
+Interpolate the tags by the unique affine function
+$c+LX_i=\alpha_i(X_i)$ at the three points. The remaining condition is
+\begin{equation}\label{eq:high}
+ h_3=c h_0+LH+R,\qquad R=\sum_i\big(f_i(X_i)-L g_i(X_i)\big).
+\end{equation}
+The affine dual coordinates are $(c,L,R)$. Their projective form is
+$[c:L:-1:R]\in\Pj^4$. Restoring the last four coordinates of the
+translation adds an affine function of $(c,L)$ to $R$. It therefore
+preserves degrees and collinearity.
+
+\begin{lemma}[Triangle fibers]\label[lemma]{lem:fibers}
+Suppose $\det N\ne0$ and a rational solution of \eqref{eq:gram} exists.
+There are two geometric components, each defined over $\F_q$ and each
+containing $q+O(1)$ rational solutions. Over $\kbar$, starting from any
+one triangle, its component has one of the following forms.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $s\ne0$, choose vectors $A,B'$ along the two null lines of
+$\one^\perp$. Write $k=\ang{A}{B'}\ne0$. Then
+\begin{equation}\label{eq:torus}
+ X_i(t)=Z+t A_i U+t^{-1} B'_i V,\qquad t\ne0 .
+\end{equation}
+The initial triangle corresponds to $t=1$, with $U,V$ independent.
+\item If $s=0$, take $A\in\one^\perp$ independent of $\one$ and
+$b=\ang A A\ne0$. Choose $B'$ with
+$\ang{\one}{B'}=1$ and $\ang{A}{B'}=\ang{B'}{B'}=0$. Then
+\begin{align}
+ a_i(t)&=A_i+t,\qquad b_i(t)=B'_i-A_i t/b-t^2/(2b),\nonumber\\
+ X_i(t)&=Z+a_i(t)V+b_i(t)W,\qquad t\in\kbar.\label{eq:additive}
+\end{align}
+Here the initial parameter is $t=0$, with $V,W$ independent.
+\end{enumerate}
+In either parametrization the three planar vectors in the frame
+vary freely over the open set defined by independence as the initial
+triangle varies.
+\end{lemma}
+\begin{proof}
+Two solutions differ by a unique isometry on the left of $M$ fixing
+$\one$. When $s\ne0$ this is the orthogonal group of a nondegenerate
+plane. Its determinant-one elements scale the two null vectors by
+$t,t^{-1}$, and a reflection interchanges their lines. Expanding the
+two columns after $\one$ in the basis $(\one,A,B')$ gives
+\eqref{eq:torus}. The rational parameters have $t^{q-1}=1$ if the
+two null lines are rational and $t^{q+1}=1$ if Frobenius interchanges
+them. A reflection in a rational nonisotropic vector gives the other
+component over $\F_q$.
+
+When $s=0$, the radical of $\one^\perp$ is $\F_q\one$. Choose $A$
+over $\F_q$ and arrange the conditions on $B'$ by first removing its
+$A$-component, then adding a multiple of $\one$. An isometry fixing
+$\one$ acts by a sign on $\one^\perp/\Span(\one)$, where
+the denominator denotes the line generated by $\one$. For the positive
+sign it sends $A$ to $A+t\one$. Preserving the three pairings with
+$B'$ forces its image to be $B'-tA/b-t^2\one/(2b)$. This gives
+\eqref{eq:additive} and $q$ choices over $\F_q$. Sending $A$ to $-A$
+and fixing $\one,B'$ interchanges the components. In both cases the
+expansion of the two columns in a fixed basis is an invertible linear
+change on the six entries of the triangle. Invertibility of $M$ is
+equivalent to the specified independence.
+\end{proof}
+
+\section{When can interpolation describe a line?}\label{sec:tags}
+
+Work over $\kbar$ until the descent to finite fields. A statement
+for generic frames means that it holds on a nonempty Zariski open
+set of frames. Denote the weighted sum of an entrywise expression by
+$[v]=\sum_i\lambda_i v_i$, for example
+$[A^2B']=\sum_i\lambda_i A_i^2 B'_i$.
+
+\begin{lemma}[Interpolation]\label[lemma]{lem:interpolation}
+If the image $(c,L)$ on the component through a generic triangle lies
+in an affine line, allowing a point, the three tags have the form
+$\alpha_i(X)=a_i+L_0X$ with the same linear part. Unless all $a_i$ are
+equal, a common affine subtraction and a nonzero scalar change of the
+tags reduce them to the entries of $A$ in \eqref{eq:torus} or
+\eqref{eq:additive}, with a suitable choice of $A$.
+\end{lemma}
+\begin{proof}
+Replace the planar points by $Z+\epsilon Y_i(t)$, where $Y_i=X_i-Z$
+is the moving part of either parametrization. Put
+$h_i=\alpha_i(Z+\epsilon Y_i(t))$. For a nonzero $\epsilon$, we can
+use the coefficients
+\[
+ y=(c+LZ,\epsilon LU,\epsilon LV)\quad\text{or}\quad
+ y=(c+LZ,\epsilon LV,\epsilon LW)
+\]
+as coordinates. This is an invertible linear change independent of $t$.
+For any Laurent polynomial vector $y(t)$, the affine span of its image
+has dimension equal to the rank of its nonconstant coefficient columns.
+Indeed, an affine relation is exactly a linear functional vanishing
+on all those columns, with its constant fixed by the remaining one.
+We can thus impose rank at most one by minors. These are identities
+in the frame and in $\epsilon$ if they hold generically. In particular
+one may compare their first nonzero powers of $\epsilon$.
+
+\subsection*{The case $s\ne0$}
+Resolving the interpolation vector in $(\one,A,B')$ gives
+\begin{equation}\label{eq:y1}
+ y=\big([h]/s,\ [B'h]/(kt),\ t[Ah]/k\big).
+\end{equation}
+At $\epsilon=0$ the $t$ and $t^{-1}$ columns require
+$[A\alpha(Z)][B'\alpha(Z)]=0$. One factor vanishes identically.
+Exchanging the null directions and inverting $t$ if necessary gives
+\[
+                  \alpha_i=a+A_i d
+\]
+for scalar polynomials $a,d$. Call a null vector in $\one^\perp$
+\emph{regular} if its entries are distinct and nonzero. Otherwise,
+up to scaling and permutation, it is $(1,1,0)\tr$, with
+$\lambda_1=-\lambda_2$. Indeed, if an entry vanishes, $[A]=[A^2]=0$
+force the other two to be equal and nonzero. If two coincide, the
+same equations and $s\ne0$ force the remaining one to vanish. For a
+regular $A$ we have $[A^3]\ne0$ by invertibility of the matrix with
+rows $(A_i^j)_i$ for $j=1,2,3$.
+
+Assume first that $d\ne0$. At order zero the unique nonconstant
+column is $d(Z)/t$ in the second coordinate. A common linear term of
+the Taylor expansion of $a$ changes only the constant column in $t$.
+The coefficient of $\epsilon t^2$ in the third coordinate is
+$[A^3]\partial_U d/k$. Its minor with the $t^{-1}$ column forces
+$d$ constant for regular $A$. Writing $Q_a=\frac12\operatorname{Hess}
+a(Z)$ as a bilinear form, the coefficient of $\epsilon^2t^3$ there
+is now $[A^3]Q_a(U,U)/k$. Thus $a$ is affine. Here and below the
+characteristic bound ensures the ordinary derivative tests for degree.
+
+If $A=(1,1,0)\tr$, the third coordinate has no nonconstant term at
+order one, since $A^2=A$ and $[A]=0$. Its coefficient of $\epsilon^2t$
+is $2Q_{a+d}(U,V)$, using $[A^2 B']=k$. The minor with the same
+$t^{-1}$ column forces this coefficient to vanish. Subtract the common
+affine function $a+d$. Only the third tag $F=-d$ remains. Since
+$(0,0,1)\tr=\one-A$, the new vector is
+\[
+ (F(Z+\epsilon B'_3 V/t),-F(Z+\epsilon B'_3 V/t)/t,0).
+\]
+Here $B'_3\ne0$ by independence of the null directions. If $F$ were
+nonconstant, the first two polynomials in $1/t$ would have distinct
+positive degrees for generic $Z,V,\epsilon$, precluding a line.
+This again gives the conclusion.
+
+It remains to treat $d=0$. The first nonconstant columns can occur at
+order two. Put $q_{11}=Q_a(U,U)$, $q_{12}=Q_a(U,V)$ and $q_{22}=Q_a(V,V)$.
+At that order the first coordinate is constant in $t$. The other two,
+multiplied by $k$, are
+\begin{align*}
+ &[A^2 B']q_{11}t+2[A(B')^2]q_{12}t^{-1}+[(B')^3]q_{22}t^{-3},\\
+ &[A^3]q_{11}t^3+2[A^2 B']q_{12}t+[A(B')^2]q_{22}t^{-1}.
+\end{align*}
+If $Q_a$ is nonzero, two regular vectors give independent outer
+columns. For exceptional $A$ and regular $B'$ use $t,t^{-3}$ after
+normalizing $A^2=A$, and interchange their roles for the reverse case.
+If both are exceptional normalize both to be idempotent entrywise.
+The $t,t^{-1}$ minor is then $k^2(q_{11}q_{22}-4q_{12}^2)$ in the
+displayed coordinates. The polynomial in parentheses is nonzero
+for nonzero $Q_a$, as is seen by specializing $V=U$. In every case
+rank at most one forces $Q_a=0$.
+
+\subsection*{The case $s=0$}
+Write $a(t),b(t)$ for the two moving vectors in \eqref{eq:additive}.
+The dual coordinates in this frame are
+\begin{equation}\label{eq:y2}
+ y=\big([b(t)h],\ [a(t)h]/b,\ [h]\big).
+\end{equation}
+At order zero the $t^2$ coefficient in the first coordinate and the
+$t$ coefficient in the second force $[\alpha(Z)]=0$. Thus again
+$\alpha_i=a+A_i d$ for polynomials $a,d$. We will use
+\begin{align}
+ [t^3]\,[a(t)b(t)^2]&=1/b,&
+ [t^4]\,[b(t)^3]&=-3/(4b^2).\label{eq:coef}
+\end{align}
+For clarity, the bracket $[t^j]$ preceding a polynomial extracts its
+$t^j$ coefficient. In the first identity the two contributions are
+$[A^2]/b^2-[B']/b$ and $[A^2]/b^2$. In the second they are
+$3[B']/(4b^2)$ and $-3[A^2]/(2b^3)$. Higher powers vanish by
+$[\one]=[A]=0$. Also $[a(t)^3]$ and $[a(t)^2 b(t)]$ have no terms
+of degree three or higher.
+
+If $d\ne0$, the only nonconstant term at order zero is $-td(Z)$ in
+the first coordinate. The coefficient of $\epsilon t^2$ in the
+second is $-3\partial_W d/(2b)$, by expanding
+$[a(t)A b(t)]/b$. Its minor with the $t$ column forces $d$ constant.
+At order two the $t^3$ term in the second coordinate is then
+$Q_a(W,W)/b^2$ by \eqref{eq:coef}, so $a$ is affine.
+If $d=0$ and $Q_a\ne0$, at order two the first coordinate has degree
+four with leading coefficient $-3Q_a(W,W)/(4b^2)$ and the second
+has degree three with leading coefficient $Q_a(W,W)/b^2$ for generic
+$W$. These columns are independent. This completes the proof.
+\end{proof}
+
+\section{The remaining offset cannot complete a pencil}\label{sec:offsets}
+
+\begin{lemma}\label[lemma]{lem:tensor}
+Let $G$ be a homogeneous polynomial map of the plane to itself, of
+degree $j$ with $k<j<p$. If $D_U^k G(Z)$ is parallel to $U$ for all
+$U,Z$, then $G=0$. Here $D_U$ denotes the directional derivative.
+\end{lemma}
+\begin{proof}
+Differentiating in $Z$ shows that the symmetric $(k+1)$-linear
+derivative $T$ at any $Z$ satisfies $T(U,\ldots,U,V)\parallel U$.
+Its diagonal is $P(U)U$ for a scalar polynomial $P$, by coprimality
+of the coordinate functions of $U$. Differentiating this identity
+in $U$ along $V$ shows $P(U)V\parallel U$ for every $V$, hence $P=0$.
+Polarization gives $T=0$, which forces degree at most $k$ since $j<p$.
+\end{proof}
+
+\begin{lemma}[Rigidity of the dual image]\label[lemma]{lem:offset}
+For every nonfixed test with affinely spanning pieces the image
+$(c,L,R)$ on the component through a generic triangle is not contained
+in an affine line.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. By \cref{lem:interpolation}, subtracting a common
+$L_0H$ from $h_3$ reduces to constant tags and replaces $f_i$ by
+$f_i-L_0g_i$. The criterion for affine span follows directly from
+\eqref{eq:piece}. In a putative affine relation compare the coefficient
+of $u$. If the last coordinate has zero coefficient, the coordinates
+$u,uX$ also have zero coefficients, leaving the independent monomials
+of degrees one and two. Otherwise the tag must be affine and the
+residual $f_i-L_0g_i$ must have degree at most two, which conversely
+gives a relation. Polynomial identities follow from pointwise identities
+because the degrees are below $p$. Thus each new $f_i$ has degree at
+least three. We may subtract a constant times $h_0$ and multiply $h_3$
+by a nonzero scalar to arrange that the tags are the entries of $A$.
+These operations preserve collinearity and the degree condition.
+
+For each $3\le d\le D$, let $F_i$ be the homogeneous part of $f_i$
+of degree $d$, and $G_i$ the part of $g_i$ of degree $d+1$, with missing
+parts zero. Scaling the entire frame, including $Z$, multiplies $L$
+by the inverse scale. Thus the degree-$d$ identity involves just
+$F_i,G_i$. We prove they all vanish. The sums in the computations below
+are ordinary sums unless a weight is shown.
+
+\subsection*{The case $s\ne0$}
+Use \eqref{eq:torus} and write $\ell U=1,\ \ell V=0$ for a row
+covector $\ell$. Then $L=\ell/t$ and $c=-LZ$. Since $1/t$ is a
+nonconstant affine coordinate on the proposed line, the expression
+\[
+       t\sum_i F_i(X_i(t))-\ell\sum_i G_i(X_i(t))
+\]
+must be affine in $t$. Replace $U,V$ by $xU,yV$, so $\ell$ is replaced
+by $\ell/x$. For $j,k\ge0$ with $j-k+1\notin\{0,1\}$, the
+$x^j y^k$ coefficient, multiplied by $j!k!$ and stripped of its
+power of $t$, gives the following identity at $Z$:
+\begin{equation}\label{eq:tcoeff}
+ \sum_i A_i^j (B'_i)^k D_U^j D_V^k F_i
+  =\frac{\ell}{j+1}\sum_i A_i^{j+1}(B'_i)^k D_U^{j+1}D_V^k G_i .
+\end{equation}
+Only indices up to three will be needed. Also the $x^{-1}y^k$
+terms for $k\ge1$ give $\ell\sum_i(B'_i)^k D_V^k G_i=0$.
+
+For $k=0$ and $j=1,2$, vary $\ell$ with $\ell U=1$ by varying $V$.
+The vector to which $\ell$ is applied in \eqref{eq:tcoeff} must be
+parallel to $U$. Applying \cref{lem:tensor}, then using the scalar
+identities and homogeneity, gives
+\begin{equation}\label{eq:null1}
+ \sum_i A_i^2G_i=\sum_i A_i^3G_i=0,\qquad
+ \sum_i A_iF_i=\sum_i A_i^2F_i=0 .
+\end{equation}
+Likewise $k=1,2$ in the $x^{-1}$ terms give
+$\sum_i B'_iG_i=\sum_i(B'_i)^2G_i=0$ by \cref{lem:tensor} along $V$.
+
+For regular $A$, the first two vector equations in \eqref{eq:null1}
+give $G_i=\lambda_i G/A_i$, since this vector of scalars spans the
+one-dimensional kernel. If $B'$ is regular, its two constraints give
+$G_i=\lambda_i H'$ for some common vector polynomial $H'$. Distinct
+entries of $A$ force $G=0$. If $B'$ is exceptional, its two nonzero
+entries are equal with opposite corresponding weights. The distinct
+entries of $A$ again force $G=0$. Now \eqref{eq:tcoeff} with $k=0$
+and $j=1,2,3$ yields $\sum_i A_i^j F_i=0$, an invertible system.
+
+For exceptional $A$, normalize $A=(1,1,0)\tr$. We may rescale the
+bilinear form without changing its orthogonal group. After a permutation
+and scaling the other null vector we have
+\[
+ (\lambda_1,\lambda_2,\lambda_3)=(1,-1,c_0),\qquad
+ B'=\big((1-c_0)/2,(1+c_0)/2,1\big)\tr,\qquad c_0\ne0.
+\]
+The vector identities $G_1+G_2=0$ and $\sum_i B'_i G_i=0$ give
+$G_i=\lambda_i G$. Put $F=F_1=-F_2$. Taking $j=0,k=2$ gives
+\[
+            D_V^2(F_3-c_0 F)=-c_0\ell D_U D_V^2 G .
+\]
+Replace $U$ by $U+hV$ without changing $\ell$. Then
+$\ell D_V^3G=0$, so $G=0$ by \cref{lem:tensor}. Hence $F_3=c_0F$.
+Finally $j=2,k=1$ gives $-c_0 D_U^2 D_V F=0$. By polynomial continuation
+one can put $V=U$, which yields $F=0$.
+
+\subsection*{The case $s=0$}
+In \eqref{eq:additive} take $\ell V=1,\ \ell W=0$. Then $L=\ell$
+and $c=-\ell Z-t$. Thus $\sum_i(F_i(X_i(t))-\ell G_i(X_i(t)))$
+must be affine in $t$. Replacing $W,V$ by $xW,yV$ shows that, for
+$j,k\ge0$ in the range used below,
+\begin{equation}\label{eq:pcoeff}
+ \sum_i b_i(t)^j a_i(t)^k D_W^j D_V^k F_i
+ -\frac{\ell}{k+1}\sum_i b_i(t)^j a_i(t)^{k+1}D_W^jD_V^{k+1}G_i
+\end{equation}
+is affine in $t$. For $x^j y^{-1}$ this also holds for
+$\ell\sum_i b_i(t)^j D_W^jG_i$.
+
+Take $j=0,k=2$. The $t^3$ coefficient forces
+$\ell D_V^3\sum_i G_i=0$. Varying $\ell$ with $\ell V=1$ forces the
+vector itself to vanish and hence $\sum_i G_i=0$. The $t^2$ coefficient
+gives $D_V^2\sum_i F_i=\ell D_V^3\sum_i A_i G_i$. Variation of $\ell$
+and \cref{lem:tensor} again yield $\sum_i A_iG_i=0$ and
+$\sum_i F_i=0$. Since $\one,A$ are independent, $G_i=\lambda_i G$.
+Use $x^3 y^{-1}$ and the $t^4$ coefficient in \eqref{eq:coef} to get
+$\ell D_W^3 G=0$, whence $G=0$. Now $j=0,k=3$ and the $t^2$ term
+give $\sum_i A_iF_i=0$. Thus $F_i=\lambda_i F$. Taking $j=3,k=0$
+and the $t^4$ term yields $D_W^3F=0$, so $F=0$. This contradicts
+the required degrees of the residuals and proves the lemma.
+\end{proof}
+
+\section{Uniformity and simultaneous gaps}\label{sec:gaps}
+
+\begin{lemma}[Exceptional data]\label[lemma]{lem:uniform}
+For a nonfixed test as in \cref{lem:offset}, discard $O_D(q^4)$
+choices of $(S,T)$. For every remaining rationally soluble triangle
+problem both components give geometrically integral dual curves over
+$\F_q$, each of degree between $2$ and $B$.
+\end{lemma}
+\begin{proof}
+First discard $\det N=0$, a nontrivial polynomial condition by
+\eqref{eq:gram}. In the first parametrization the entries of $X_i(t)$
+have Laurent exponents between $-1$ and $1$. By \eqref{eq:y1}
+with $\epsilon=1$, the exponents of $c,L$ are between $-D-1$ and
+$D+1$. Thus $R$ has exponents of absolute value at most $2D+1$.
+In the second parametrization $X_i(t)$ has degree at most two,
+and \eqref{eq:y2} gives degrees at most $2D+2$ for $c,L$ and
+$4D+2$ for $R$. Clearing the Laurent denominators and homogenizing
+therefore gives maps from $\Pj^1$ of degree at most $B$, after
+removing common factors. The degree of the closure of a nonconstant
+image is at most this bound, by pulling back a general hyperplane.
+
+For a given test choose a nonzero two-row minor of the nonconstant
+coefficient columns of $(c,L,R)$ as a function of the generic frame.
+It exists by \cref{lem:offset}. Clear frame determinants. The result is
+a nonzero polynomial of degree $O_D(1)$ in the six frame entries. By
+\cref{lem:fibers} the change back to the original six triangle entries
+is linear and invertible over $\kbar$. Hence only $O_D(q^5)$ rational
+triangles can be zeros. The polynomial grid bound is valid also for
+coefficients in $\kbar$. Every triangle on a component with image in a
+line is such a zero, since the same parametrization based at it sweeps
+out that component. By \cref{lem:fibers} each such component gives at
+least $q-1$ rational triangles whenever the fiber has a rational point.
+This proves the exceptional count, including the nonsplit case.
+The two components are defined over $\F_q$, and the interpolation map
+is rational over $\F_q$. The projective image closures are therefore
+defined over $\F_q$ and geometrically integral, taken with the reduced
+structure. An image not contained in a line has degree at least two.
+\end{proof}
+
+\subsection{Removing all fixed tests}
+In common target coordinates write
+\[
+ \Delta_{s,S_0,T_0}(S,T)=s\det(T-T_0)
+     -(S-S_0)\tr\operatorname{adj}(T-T_0)(S-S_0).
+\]
+This is the determinant in \eqref{eq:gram}. It is absolutely irreducible.
+After translation, for $s\ne0$ change $T$ to $T-SS\tr/s$ and use
+irreducibility of the determinant of a symmetric two-by-two matrix.
+For $s=0$ use primitivity of the linear form in the entries of $T$,
+whose coefficients in the two other variables have greatest common
+divisor one. The leading cubic is always $-S\tr\operatorname{adj}(T)S$.
+Its lower correction of degree two, including the term with $s$, is
+\[
+ s\det T+2S_0\tr\operatorname{adj}(T)S+S\tr\operatorname{adj}(T_0)S .
+\]
+These three bidegrees recover $s,S_0,T_0$ separately. Thus different
+records give nonassociate irreducible polynomials.
+
+Keep one record per distinct fixed-test determinant, say $h$ of them,
+with well-defined signs $\sigma_j$ by compatibility. Count points
+at which every $\chi(\Delta_j)=-\sigma_j$. Outside the zero sets
+the indicator is $2^{-h}\prod_j(1-\sigma_j\chi(\Delta_j))$.
+For any nonempty subcollection $I$, the hypersurface
+\[
+                        z^2=\prod_{j\in I}\Delta_j(S,T)
+\]
+is absolutely irreducible of dimension five and degree at most $3m$,
+since the product is squarefree and nonsquare over $\kbar(S,T)$.
+The sum of its character term is the rational point count minus $q^5$.
+The effective Lang--Weil estimate
+\cite[Theorem~4.6]{GJVZ} bounds the absolute difference by
+$O(m^2q^{9/2}+m^{13/3}q^4)$. The absolute coefficients in the expansion
+sum to one. Accounting for zeros and discarding all other singular
+or exceptional data by \cref{lem:uniform}, we keep at least
+\begin{equation}\label{eq:lowcount}
+  2^{-h}q^5-O_D(mq^4+m^2q^{9/2}+m^{13/3}q^4)
+           \ \ge\ \frac{q^5}{2\cdot2^m}
+\end{equation}
+targets in the first five coordinates, for $m$ as in \cref{th:gaps}
+and $q$ sufficiently large. No fixed test can represent them.
+
+\subsection{Missing hyperplanes in the remaining four coordinates}
+We give the bounded-degree specialization of the sieve of
+L\'opez Sanz \cite[Theorem~1 and Section~2]{Sections} used here.
+The following argument uses her mixed factorial moments. Our smaller
+range of $m$ allows full inclusion--exclusion.
+
+\begin{lemma}[Bounded degrees]\label[lemma]{lem:sieve}
+In the range of \cref{th:gaps}, let $n\le2m$ distinct geometrically
+integral curves in $\Pj^4$ be defined over $\F_q$ with degrees
+$2\le d_i\le B$. A proportion at least $\tfrac12 3^{-n}$ of rational
+hyperplanes in any rational affine chart of the dual avoid all their
+rational points.
+\end{lemma}
+\begin{proof}
+For $n=0$ this is immediate. The geometric monodromy of a transverse
+hyperplane section of the union is $\prod_i S_{d_i}$ by Entin
+\cite[Theorem~2 and Section~2]{Entin}. Indeed, a nonlinear nonreflexive
+component in odd characteristic has generic tangent contact order at
+least $p$ by the generic order of contact theorem recalled there.
+This exceeds $d_i$. Reflexivity is componentwise.
+
+Choose a rational affine chart for each curve by removing a hyperplane
+not containing it. At least one and at most $d_i$ geometric points
+are removed on that curve. In the parameter space $\Aa^4$ keep the
+open set $U$ of hyperplanes avoiding all removed points. This excludes
+at most $\sum_i d_i$ geometric hyperplanes, with empty exclusions
+allowed, and ensures no curve is contained in the section. Let $X_i$
+count the rational intersection points on curve $i$ on this open set.
+For $0\le k_i\le d_i$, mark ordered lists of $k_i$ distinct points
+on each affine curve in the section. Points on different curves need
+not be distinct. Over $U$ every intersection has at most $d_i$ points on curve $i$,
+so the incidence has finite fibers.
+All its geometric components have dimension at least four, by imposing
+$\sum k_i$ equations on the product of the parameter space and
+$\sum k_i$ curve factors. Hence every component dominates the base.
+Over a dense transverse open avoiding component intersections the
+lists form a finite \'etale cover with one geometric orbit by monodromy.
+This proves geometric irreducibility of the incidence.
+
+The affine closure has dimension four and degree at most
+$E=\prod_i(2d_i)^{k_i}$ by affine B\'ezout, using one curve cylinder
+and one equation of degree at most two per mark. The excluded parameter
+hyperplanes and diagonal conditions within each list cut out at most
+$O_D(n)$ proper linear sections, costing $O_D(nE q^3)$ points by the
+affine degree bound \cite[Section~4]{GJVZ}. The effective Lang--Weil
+estimate \cite[Theorem~4.6]{GJVZ}, also proved under
+$q>10E^2$ in \cite[Theorem~7.1]{CM}, now gives
+\[
+ \mathbb E\!\left[\ind_U\prod_i\binom{X_i}{k_i}\right]
+ =\frac{1+O_D(E^2 q^{-1/2}+5E^{13/3}q^{-1}+nE q^{-1})}{\prod_i k_i!}.
+\]
+Expectation is over the entire rational chart, with integrand zero off
+$U$. This includes the empty choice of marks.
+
+We have $E\le(2B)^{2mB}\le q^{1/64}$. Sum with alternating signs over
+all choices of $k_i$. The main term is
+$\prod_i\sum_{j=0}^{d_i}(-1)^j/j!\ge3^{-n}$. The total error is at most
+\[
+ O_D\big(e^n(q^{-15/32}+q^{-179/192}+nq^{-63/64})\big)=o(3^{-n}),
+\]
+since $(3e)^n\le q^{2c_D\log(3e)}$. This counts avoidance on $U$,
+which suffices for the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:gaps}]
+Fix any first five coordinates retained in \eqref{eq:lowcount}. For
+each nonfixed test without a rational triangle there is nothing to
+count. The remaining components give at most $2m$ curves by
+\cref{lem:uniform}, after removing duplicates. In projective
+coordinates $[c:L:-1:R]$ a target of the final four coordinates
+specifies the hyperplane with coefficient vector $(h_0,H\tr,h_3,1)$,
+with translations absorbed as in \eqref{eq:high}. These are exactly
+the $q^4$ members of an affine chart in the dual. If the hyperplane
+misses all rational points of the curves, the target has no
+representation. Multiply \eqref{eq:lowcount} by
+$q^4/(2\cdot3^{2m})$ from \cref{lem:sieve}.
+\end{proof}
+
+\section{Energy including the singular triangles}\label{sec:energy}
+
+\begin{proof}[Proof of \cref{th:energy}]
+The first two coordinates and $u$ determine the parameters, so every
+piece has $q^3$ points. The affine span criterion was verified in the
+proof of \cref{lem:offset}. If a piece lies in a hyperplane then
+$|3P|\le q^8$, and Cauchy's inequality gives $E_3(P)\ge q^{18}/q^8$.
+For the rest assume full span and drop the translation.
+
+Since the three weights are the same in a pure sum, the first five
+coordinates determine, and are determined by,
+\[
+        Z_0=\tfrac13\sum_i X_i,\qquad
+        T_c=\sum_i(X_i-Z_0)(X_i-Z_0)\tr.
+\]
+By \eqref{eq:gram} the triangle is noncollinear exactly when $\det T_c$
+is nonzero. For any two ordered triples with equal first five outputs
+let $d$ be the rank of the six columns
+\begin{equation}\label{eq:rank}
+       (1,X_i\tr,\alpha(X_i))\tr,\qquad
+       (1,(X'_i)\tr,\alpha(X'_i))\tr .
+\end{equation}
+The equations for the four remaining outputs are linear in the six
+parameters $u_i,u'_i$. A pair has either zero lifts or $q^{6-d}$ lifts
+giving equal sums.
+
+\subsection*{Noncollinear triangles}
+There are $O(q^5)$ possible data, with at most $2(q+1)$ triangles per
+datum by \cref{lem:fibers}. Rank four thus costs $O(q^5q^2q^2)=O(q^9)$.
+At rank three, consistency is equivalent to equality of the two affine
+hyperplanes in \eqref{eq:high}. Indeed both images have dimension three,
+their direction spaces coincide by the rank condition, and consistency
+is precisely nonempty intersection.
+
+Except for $O_D(q^4)$ data, the hyperplane map is nonconstant on
+\emph{each} component. For nonaffine $\alpha$ this follows from
+\cref{lem:uniform}. For $\alpha=a+L_0 X$ the varying coordinate after
+a fixed subtraction is $\sum_i F(X_i)$ with $F=f-L_0g$ of degree at
+least three. Equal nonzero weights and $p>3$ imply $s\ne0$, and both
+null vectors are regular. In \eqref{eq:torus}, scale $U,V$ by
+$\epsilon$. The coefficient of $\epsilon^3t^3$ is
+\[
+                 \big(\textstyle\sum_i A_i^3\big)D_U^3 F(Z)/6 ,
+\]
+which is generically nonzero by the Vandermonde calculation in
+\cref{lem:interpolation} and the characteristic bound. Apply the
+argument of \cref{lem:uniform} to a nonzero coefficient of a nonconstant
+power of $t$ in place of a minor. This also gives $O_D(q^4)$ exceptional
+data. On any nonconstant component a fixed hyperplane has $O_D(1)$
+preimages by the parameter degree bound. Thus at rank three there are
+$O_D(q^5q+q^4q^2)=O_D(q^6)$ consistent pairs, costing $O_D(q^9)$.
+
+\subsection*{Collinear triangles}
+There are $O(q^6)$ pairs before imposing the final equations. In fact
+a nonzero $T_c$ of rank one determines a line direction, giving at most
+$q^2(q+1)(q-1)$ choices for the mean, direction and scalar. Along this
+line the three centered parameters sum to zero and have fixed sum of
+squares. After eliminating one parameter the quadratic is nonconstant,
+so there are $O(q)$ triples per datum. If $T_c=0$, for each mean there
+are $q+1$ possible directions, each again giving $O(q)$ triples. Thus
+even here there are $O(q^2(q^2)^2)$ pairs. Ranks at least three now
+cost $O(q^9)$. Rank one implies all six points coincide, costing at most
+$q^2 q^5$.
+
+At rank two the six points lie on one affine line. On a given line
+the scalar parameters have matching first two power sums. For each
+first triple there are $O(q)$ second triples, hence $O(q^4)$ pairs per
+line. For any polynomial $P_*$ on the plane of degree $j\ge2$ there
+are only $O_D(q)$ lines where its restriction has smaller degree,
+provided $j\le D$. Indeed the highest homogeneous part has at most
+$j$ zeros in the projective line of directions. These exceptional lines
+can therefore contribute only $O_D(q^5)$ pairs.
+
+For nonaffine $\alpha$, use $P_*=\alpha$. On every line of full degree,
+the first three columns having rank at most two requires the three
+points $(z_i,P_*(z_i))$ on the restricted graph to be collinear.
+The corresponding determinant is a nonzero polynomial in three
+parameters, since the graph is nonlinear. Thus there are $O_D(q^2)$
+first triples on that line, and $O_D(q^3)$ pairs.
+
+For affine $\alpha$, use $P_*=F$ as above, of degree $j\ge3$.
+Consistency forces equal sums of $F$ on the two triples. In line
+coordinates, write $P$ for the restriction with leading coefficient
+$\gamma\ne0$ and $e_1,e_2,e_3$ for the elementary symmetric functions
+of the first triple. The first two are fixed by the first two power
+sums. In $\sum_i P(z_i)$ the coefficient of $e_1^{j-3}e_3$ is
+$j\gamma$. This follows by extracting the $z^j$ coefficient of
+\[
+ -\log(1-e_1 z+e_2 z^2-e_3 z^3)
+   = \sum_{k=1}^{j}\frac{z^k}k\sum_i z_i^k \pmod{z^{j+1}},
+\]
+where the truncated logarithm is defined since $j<p$. Lower powers
+cannot contribute by weighted degree. Consequently the sum is
+nonconstant in $e_3$ outside $O_D(q)$ choices of $(e_1,e_2)$.
+For the regular choices each first triple gives $O_D(1)$ possibilities
+for the second, since $e_3$ fixes its multiset. For each exceptional
+choice there are $O(q^2)$ pairs of triples by the fixed quadratic
+condition. This gives $O_D(q^3)$ pairs per full-degree line here as well.
+
+In either case at most $O_D(q^5)$ rank-two pairs are consistent over
+all $q(q+1)$ lines. Their lifts cost $O_D(q^5 q^4)$. This proves the
+upper bound.
+\end{proof}
+
+\section{Covering orders and integer digits}
+
+\begin{proof}[Proof of \cref{cor:orders}]
+First remove duplicate pieces. There are $\binom{\ell+2}3$ unordered
+triples, so \cref{th:gaps} forces $\ell\gg_D(\log q)^{1/3}$. Distinct
+pieces intersect in $O_D(q^2)$ points. Indeed after translation each is
+a polynomial graph over the first two coordinates and the coordinate
+of $u$. At least one difference of remaining coordinates is a nonzero
+polynomial of degree at most $D+1$. Taking just a constant times
+$(\log q)^{1/3}$ distinct pieces and subtracting the pairwise overlaps
+gives the size bound. Then $E_3(A)\ge |A|^6/q^9$ proves the energy bound.
+
+For the converse take $P=P(1,0,x^3,0)$. By \cref{th:energy} and
+Cauchy's inequality, $|3P|\gg q^9$. Use the translates argument of
+\cite[Section~9]{Sections} and \cite{Signed}. If a subset misses
+proportion $\beta$, adjoining it to a set of $h$ uniform independent
+shifts by addition gives expected missed proportion $\beta^h$.
+Starting with $3P$, choose three successive lists $L_1,L_2,L_3$ of
+$h$ shifts, each attaining at most this expectation. Thus
+$3P+L_1+L_2+L_3$ misses at most $\beta^{h^3}q^9$ points. This is less
+than one for a sufficiently large constant times $(\log q)^{1/3}$ as
+$h$, rounded up. The union of the at most $3h$ translates of $P$ by
+the three lists therefore covers under triple addition. Its triple
+representation function is bounded by a sum of at most $(3h)^3$
+translates of that of $P$. The $\ell^2$ triangle inequality gives
+$E_3(A)\le (3h)^6 E_3(P)\ll q^9(\log q)^2$.
+\end{proof}
+
+\begin{corollary}[Nine digits]\label[corollary]{cor:digits}
+Let $q=p$ be prime. Read the nine base-$p$ digits modulo $p^9$ in any
+common invertible linear coordinates over $\F_p$. Suppose the digit
+vectors of an integer set are contained in a union of $\ell$ spanning
+pieces where pieces with the same affine tag have the same weight.
+If $m=3^8\binom{\ell+2}3\le c_D\log p$, then the triple sums miss at
+least $p^9/(4\cdot18^m)$ residue classes modulo $p^9$ for sufficiently
+large $p$.
+\end{corollary}
+\begin{proof}
+Each of the eight internal carries belongs to $\{0,1,2\}$. The final
+carry is discarded. Include all carry translations, whether realizable
+or not, for each unordered triple of pieces, followed by the common
+linear change of coordinates. Every fixed test then has three equal
+weights, so the enlarged list is compatible. Apply \cref{th:gaps}.
+This is the carry argument of \cite{Dot,Sections}.
+\end{proof}
+
+If the digit vectors of a prefix through $p^9$ of a positive integer basis of order three were contained in
+a bounded number of pieces as above for unbounded primes, its triple
+sums would miss a fixed positive proportion of residues. Eventual
+coverage of the interval through $p^9$ precludes this. We have no
+argument placing arbitrary bases, or even their large subsets, into
+this family. The obstruction does not exclude distinct weights with
+conflicting signs at a common record.
+
+\commentary{Computations and disclosure}
+The accompanying \texttt{checks/surfaces.py} compares direct
+representation counts and the system ranks in \eqref{eq:rank} for
+four examples at $q=5$. This small field lies outside our characteristic
+hypothesis. It also enumerates the two components of selected triangle
+fibers at $q=19,23$. The script \texttt{checks/offset\_ranks.py}
+tests linear systems for homogeneous offsets in two degenerate
+parametrizations for scalar degrees $d=3,\ldots,10$ and vector degrees
+$d+1$. These are finite
+checks independent of the proofs. OpenAI Codex (GPT-6) developed the
+arguments, manuscript and programs. Separate AI agents examined the
+proofs adversarially. No human peer review or formal certification
+is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Erdos}
+P.~Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey of problems in combinatorial number theory}.
+\emph{Annals of Discrete Mathematics} \textbf{6} (1980), 89--115,
+p.~99, question (10).
+\bibitem{Catalogue}
+T.~F. Bloom, \href{https://www.erdosproblems.com/1192}{Erd\H os Problem 1192}.
+See the \href{https://erdosproblemaday.com/problem/1192}{submission tracker}.
+\bibitem{Ruzsa}
+I.~Z. Ruzsa,
+\href{https://doi.org/10.1007/BF01302934}{A just basis}.
+\emph{Monatshefte f\"ur Mathematik} \textbf{109} (1990), 145--151.
+\bibitem{Transfer}
+OpenAI Codex and C.~Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/98d50f2adf8efea92fd6b48e3e868e08827f21cc/research/erdos-1192-square-mean-bases/VECTOR-TRANSFERS.md}{Transferring almost-coverings of coordinate groups}.
+Research notes, 2026.
+\bibitem{Graph}
+OpenAI Codex and C.~Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/proof/}{How many nonquadratic coordinates does a finite construction need?}
+Research notes, 11 December 2026.
+\bibitem{Sections}
+L.~L\'opez Sanz,
+\href{https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c/sections.tex}{Hyperplanes missing a union of curves and a family of additive bases}.
+Research note, 2026. See Theorem~1 and Sections~2 and~9.
+\bibitem{Entin}
+A.~Entin,
+\href{https://arxiv.org/abs/1805.05454}{Monodromy of hyperplane sections of curves and decomposition statistics over finite fields}.
+Theorem~2 and Section~2.
+\bibitem{GJVZ}
+Z.~Guo, B.~L. Volk, A.~Jalan and D.~Zuckerman,
+\href{https://arxiv.org/abs/2211.14497}{Extractors for images of varieties}.
+Section~4 and Appendix~A.
+\bibitem{CM}
+A.~Cafure and G.~Matera,
+\href{https://arxiv.org/html/math/0405302v1}{Improved explicit estimates on the number of solutions of equations over a finite field}.
+\emph{Finite Fields and Their Applications} \textbf{12} (2006), 155--185.
+\bibitem{Signed}
+OpenAI Codex and C.~Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/signed/}{The number of signed translates needed to cover a group}.
+Research notes, 2026.
+\bibitem{Dot}
+DotCSV,
+\href{https://erdosproblemaday.com/submission/32s2ce}{Products of unrelated varieties in finite tori and a restriction on additive bases}.
+Online submission, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,13 @@
+cubic q=5 covered 208875 E3 24265625 low pairs 165625 consistent 125125 E3 by rank 1..4 (78125, 10687500, 13500000, 0)
+quadratic_tag q=5 covered 267375 E3 17515625 low pairs 165625 consistent 161125 E3 by rank 1..4 (78125, 5625000, 10012500, 1800000)
+affine_tag q=5 covered 208875 E3 24265625 low pairs 165625 consistent 125125 E3 by rank 1..4 (78125, 10687500, 13500000, 0)
+hyperplane q=5 covered 145125 E3 29328125 low pairs 165625 consistent 162025 E3 by rank 1..4 (78125, 11250000, 18000000, 0)
+q 19 weights (1, 1, 1) type 1 per component 18 distinct planes (6, 6)
+q 19 weights (1, 1, -1) type 1 per component 18 distinct planes (18, 18)
+q 19 weights (1, 1, -2) type 0 per component 19 distinct planes (19, 19)
+q 19 weights (1, 2, 5) type -1 per component 20 distinct planes (20, 20)
+q 23 weights (1, 1, 1) type -1 per component 24 distinct planes (8, 8)
+q 23 weights (1, 1, -1) type 1 per component 22 distinct planes (22, 22)
+q 23 weights (1, 1, -2) type 0 per component 23 distinct planes (23, 23)
+q 23 weights (1, 2, 5) type 1 per component 22 distinct planes (22, 22)
+PASS: direct and rank energies agree, Gram fibers and high equations checked
