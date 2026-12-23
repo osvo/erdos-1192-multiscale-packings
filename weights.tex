@@ -1,0 +1,974 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.9]{sourcesanspro}
+\usepackage{microtype,xcolor,booktabs,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17314A}
+\definecolor{sea}{HTML}{10635F}
+\usepackage[unicode,colorlinks=true,citecolor=sea,urlcolor=sea,linkcolor=sea,
+  pdftitle={Simultaneous gaps with varying weights in a nine-coordinate model},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.6pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Varying weights and simultaneous gaps}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheoremstyle{main}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\crefname{prop}{Proposition}{Propositions}
+\Crefname{prop}{Proposition}{Propositions}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\wh}{\widehat}
+\newcommand{\sz}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eb}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\mom}{\mathcal M}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\score}{\mathcal T}
+\newcommand{\cp}{\mathcal C}
+\newcommand{\db}{\mathcal D}
+\newcommand{\rptr}{\mathcal R}
+\newcommand{\commentary}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\ds}{D^\circ}
+\newcommand{\Ex}{\mathcal S}
+\newcommand{\theday}{23 December 2026}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\Aa}{\mathbb A}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\minus}{\smallsetminus}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\kbar}{\overline{\mathbb F}_q}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\coef}[1]{[\,#1\,]}
+\newcommand{\pii}{\boldsymbol{\pi}}
+
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\kk}{\mathbb F_q}
+\newcommand{\Alt}{\mathfrak A}
+\newcommand{\Perm}{\mathfrak S}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192 \quad / \quad FINITE MODEL}\\[11pt]
+{\LARGE\bfseries\color{ink}Simultaneous gaps with varying weights\\[3pt]
+in a nine-coordinate model}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small\theday\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+Consider triples of polynomial families of lines over a plane in
+$\F_q^9$. A determinant obstruction to coverage can give opposite
+requirements on the same square class. We remove the sign restriction
+for total weight different from zero, and also at zero total weight
+for cubic offsets and under a more general degree condition. We construct
+one permutation moving every generic inverse image, even when some of
+the permutation groups are linked. We obtain sharp covering orders and
+a positive lower bound on the fraction of an integer basis that must
+lie outside any bounded collection of these digit sets. The existence
+problem for arbitrary bases remains open.
+\end{abstract}
+
+\section{Statements}
+
+Write $k=\F_q$ with characteristic $p>B=4D+6$, where $D\ge3$ is
+fixed. We use the model and the triangle lemmas of \cite{Lines}.
+A piece is any translate of
+\begin{equation}\label{eq:P}
+ \big\{(\lambda X,\lambda XX\tr,u,uX+g(X),\alpha(X)u+f(X)):
+                   X\in k^2,\ u\in k\big\}.
+\end{equation}
+Here $X$ is a column, the symmetric matrix contributes three entries,
+$\lambda\in k^\times$, and the scalar polynomials $\alpha,f$ and both
+entries of $g$ have total degree at most $D$. We require each piece
+to span $k^9$ affinely. Equivalently, whenever the tag $\alpha$ is
+affine, say $\alpha(X)=a+LX$, the residual $f-Lg$ has degree at
+least three \cite[Theorem~1]{Lines}.
+
+A test is a sum of three pieces with a further arbitrary translation.
+Call a test \emph{fixed} when its three tags equal the same affine
+function. Let $\chi$ be the quadratic character on $k^\times$.
+For each test put
+\[
+  s=\lambda_1+\lambda_2+\lambda_3,\qquad
+  \sigma=\chi(\lambda_1\lambda_2\lambda_3).
+\]
+Write $(S_0,T_0)$ for the first five coordinates of the total
+translation, with $T_0$ symmetric.
+
+\begin{theorem}[Simultaneous gaps]\label{th:main}
+There are constants $K_D>1$, $c_D>0$ depending only on $D$ with the
+following property for all sufficiently large $q$. A list of
+$1\le m\le c_D\log q$ tests misses at least $q^9/K_D^m$ points
+simultaneously under either of the following hypotheses.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Among fixed tests with $s=0$ and the same $(S_0,T_0)$ the
+signs $\sigma$ agree.
+\item For a single sign $\eta\in\{1,-1\}$, apply this degree check.
+Ignore for the check alone the fixed tests with $s=0$ and
+$\chi(-1)\sigma\ne\eta$. Group the remaining fixed tests by their
+common tag. In each group containing a test of weight sum zero,
+let $d$ be the largest residual degree in the group. In each test
+of weight sum zero in that group at least one residual has degree $d$.
+\end{enumerate}
+For $D=3$ the conclusion is unconditional within the model.
+\end{theorem}
+
+The choice of $\eta$ in (ii) is made once for the whole list.
+The bound in \cite[Theorem~2]{Lines} is quantitatively stronger on
+the smaller class to which it applies. For example, the triples
+$(1,1,1)$ and $(2,2,-1)$ with the same first five translations give
+opposite determinant requirements for $q\equiv3\bmod4$. Part (i)
+allows this pair. For zero total weight, multiplying all three
+weights by a nonsquare reverses their product sign. Part (ii)
+handles such pairs even at identical first five translations.
+
+\begin{corollary}\label[corollary]{cor:orders}
+If the unordered triples with repetition from a union $A$ of $\ell$
+pieces satisfy either hypothesis and $3A=k^9$, then
+\[
+ \ell\gg_D(\log q)^{1/3},\qquad
+ |A|\gg_D q^3(\log q)^{1/3},\qquad
+ E_3(A)\gg_D q^9(\log q)^2 ,
+\]
+where $E_3$ counts equal-sum pairs of ordered triples. These orders
+are attained simultaneously.
+\end{corollary}
+
+\begin{proof}
+Retain one given description of each distinct piece. Either
+hypothesis persists on sublists: a surviving zero-sum test in (ii)
+still attains the old maximum. Put $L=\lfloor(c_D\log q)^{1/3}\rfloor$.
+If fewer than $L$ pieces remain, their triples number at most
+$\binom{L+2}3\le c_D\log q$ and \cref{th:main} contradicts coverage.
+Thus $\ell\ge L$. Choose $L$ distinct pieces. They are polynomial
+graphs of bounded degree over their first two and sixth coordinates,
+with pairwise overlaps $O_D(q^2)$. Hence $|A|\ge Lq^3-O_D(L^2q^2)$.
+Use $E_3(A)\ge |A|^6/q^9$. For attainment use the translates of the
+piece with $\lambda=1$, $\alpha=g=0$, $f(x,y)=x^3$ constructed in
+\cite[Corollary~3]{Lines}, following \cite{Sections,Signed}.
+\end{proof}
+
+\commentary{Method and prior work}
+The triangle interpolation and the sign obstruction are from
+\cite{Lines}. The use of nonlinear curves of hyperplanes to prove
+simultaneous gaps follows L\'opez Sanz \cite{Sections} and Entin
+\cite{Entin}. We use the full-list twisting argument of DotCSV
+\cite[Section~6]{Dot}. The main issue here is to find a single lift
+of Frobenius without fixed points on the inverse images. For fixed
+tests with $s\ne0$ we arrange two conjugate poles. For $s=0$ we use
+a common degeneration and two different permutation arguments.
+
+\section{Generic inverse images and the count}\label{sec:twist}
+
+Use the common target $(S,T,h_0,H,h_3)$ of nine independent
+coordinates. Write $F_0=k(S,T)$, $F_1=F_0(h_0,H,h_3)$, and choose
+an algebraic closure $\Omega$ of $F_1$. Write $K_0$ for the algebraic
+closure of $F_0$ in $\Omega$. A lift in what follows fixes the base
+variables and induces $x\mapsto x^q$ on $\bar k$. A geometric
+permutation group over algebraically closed coefficients is the
+Galois group of the splitting field in the indicated independent
+variables, acting on the indicated lists. We only use finite images
+of the corresponding absolute Galois groups.
+
+For one test write $\Lambda=\operatorname{diag}(\lambda_i)$,
+$\one=(1,1,1)\tr$ and $\ang vw=v\tr\Lambda w$. A preimage consists
+of the nine coordinates of three pairs $(X_i,u_i)$. The first five
+conditions are
+\begin{equation}\label{eq:gram}
+ M\tr\Lambda M=N=
+ \begin{pmatrix}s&(S-S_0)\tr\\ S-S_0&T-T_0\end{pmatrix},
+ \qquad M_{i,*}=(1,X_i\tr).
+\end{equation}
+The determinant $\Delta=\det N$ is nonzero generically. There are
+two geometric components distinguished by
+$\det M=\pm\sqrt{\Delta/(\lambda_1\lambda_2\lambda_3)}$.
+By \cite[Lemma~4]{Lines} they are parametrized over $K_0$ by
+$t\in\mathbb G_m$ if $s\ne0$ and $t\in\mathbb A^1$ if $s=0$.
+Indeed over an algebraically closed field a triangle exists by
+equivalence of the two nonsingular ternary forms with a distinguished
+nonzero vector of norm $s$. For $s=0$ complete that vector to a
+hyperbolic pair, and for $s\ne0$ use its orthogonal complement.
+The stabilizer calculation there then applies verbatim.
+
+On either component interpolate $c+LX_i=\alpha_i(X_i)$.
+The equations in $h_0,H$ determine $(u_i)$ uniquely. The last one is
+\begin{equation}\label{eq:high}
+ h_3=c h_0+LH+R,\qquad
+ R=\sum_i(f_i-Lg_i)(X_i)+d_0(c,L),
+\end{equation}
+where $d_0$ is affine in $(c,L)$ from the last four translation
+coordinates. For a fixed test $(c,L)=(a,L)$ is constant. Otherwise
+$[c:L:-1:R]$ traces a geometrically integral projective curve of
+degree between $2$ and $B$ on each component
+\cite[Lemmas~7 and~8]{Lines}. The generic assertion on both components
+also follows from the nonzero minor on the irreducible space of
+ordered triangles in that proof. A proper closed set there cannot
+contain a whole component over the generic low target, by dimension.
+
+The right side in \eqref{eq:high} is a rational function of $t$ of
+degree at most $B$ over $K_0(h_0,H)$. If constant, it yields no
+preimages at the generic target. Otherwise all solutions are simple
+since $p>B$. No pole or omitted parameter can contribute a solution
+at independent $h_3$. Thus the full list of geometric preimages has
+length at most $2B$. At each entry the nine-by-nine Jacobian of the
+test map is invertible. Indeed the low map has rank five at every
+invertible $M$: the differential $M\tr\Lambda\,\dd M$ can be
+arbitrary with zero first column, and symmetrizing gives all five
+variations. The next three equations are invertible in the $u_i$,
+and the last derivative on the one-dimensional fiber is nonzero.
+
+
+\begin{lemma}[Full lists]\label[lemma]{lem:twist}
+Suppose one lift in $\operatorname{Aut}(\Omega/F_1)$ acts without
+fixed points on all the generic lists. Then the gap bound of
+\cref{th:main} holds.
+\end{lemma}
+\begin{proof}
+An empty list costs $O_D(q^8)$ targets. To see this directly, the
+test must be fixed. Its $R$ is constant in $t$ on each generic
+component. This identity persists at every nonsingular triangle:
+use the parametrizations based at a varying initial triangle in
+\cite[Lemma~4]{Lines}, with a fixed null or parabolic frame. The
+coefficients at nonzero powers of $t$ are polynomials in that initial
+triangle, vanishing generically and hence identically. At any low
+target with $\Delta\ne0$ the image therefore lies in at most two
+high hyperplanes. Low targets with $\Delta=0$ cost $O(q^4)$ choices.
+
+For each nonempty list of length $b_j$ mark all its entries in a
+chosen order. Use nine equations per entry equating its output to the
+same target, and require that all Jacobians be nonzero and entries in
+a given list be distinct. This open incidence has finite fibers since
+every marked entry is isolated. The closure of our generic tuple over
+$\bar k$ is an irreducible component of dimension nine. In fact it
+dominates the target with algebraic coordinates above it, and every
+component meeting the open has dimension at most nine. By affine
+B\'ezout its degree is at most $J^m$ with $J=(D+1)^{18B}$.
+
+For each cycle of length $a$ of the lift, order its entries $x_i$ so
+that the lift sends $x_i$ to $x_{i+1}$, indices taken modulo $a$.
+Coordinatewise set
+\[
+ x_i=\sum_{j=1}^a (b_j')^{q^i}y_j \qquad (0\le i<a)
+\]
+for a $k$-basis $(b_j')$ of $\F_{q^a}$. The matrix is invertible by
+separability. On the generic tuple the lift fixes every $y_j$. Thus
+the transformed component has ideal stable under Frobenius on
+coefficients and descends to $k$ by Galois descent. On its rational
+points Frobenius permutes the original entries by the indicated
+cycles. When distinctness holds, none is rational.
+
+By effective Lang--Weil and the affine degree bound
+\cite[Section~4, Theorem~4.6]{GJVZ}, \cite[Theorem~7.1]{CM}, we
+have at least
+\[
+ q^9-O_D\big(J^{2m}q^{17/2}+J^{13m/3}q^8+mJ^m q^8\big)
+\]
+rational points after deleting failures of the open conditions.
+Indeed each diagonal lies in a proper linear section, and a Jacobian
+cuts a proper section of bounded degree. There are $O_D(m)$ such
+exclusions. For $c_D$ small enough the displayed bound is at least
+$q^9/2$ and $q>20J^{2m}$.
+
+No special fiber can have more than $b_j$ distinct simple entries in
+test $j$. Otherwise lift them all by the formal implicit function
+theorem under the same nine independent target perturbations, giving
+too many generic entries. The marked entries thus exhaust the simple
+ones. There are at most $A^m$ tuples per target, $A=(2B)!$. Rational
+singular inputs from any dominant test cost $O_D(q^8)$ by the
+polynomial grid bound on its nonzero Jacobian. Removing these targets
+and the empty-list images leaves at least
+$q^9/(2A^m)-O_D(mq^8)$ missed targets. Shrinking $c_D$ again gives
+the result with $K_D=4A$. This includes an empty collection of
+marks, for which the twist is just target space.
+\end{proof}
+
+\section{Separating the different tags}\label{sec:separate}
+
+Call a component \emph{retained} when a chosen lift on $K_0$ preserves
+it. The others occur in interchanged pairs, so no entry on either can
+be fixed in any extension of that lift. For retained fixed components
+of tag $\alpha=a+LX$ write
+\[
+ v_\alpha=h_3-a h_0-LH.
+\]
+Their parameter equations take the form $R(t)=v_\alpha$, with
+coefficients in $K_0$. Their nonconstant maps on the projective line
+are separable of degree at most $2D$. Work with their splitting
+fields in the variable $v_\alpha$.
+
+\begin{lemma}[Combining lifts]\label[lemma]{lem:combine}
+Fix the lift on $K_0$. Suppose for each tag of retained fixed
+components that this lift admits an extension fixing $v_\alpha$
+and moving all roots in its group. Then the simultaneous lift
+required by \cref{lem:twist} exists.
+\end{lemma}
+\begin{proof}
+Start with an arbitrary extension fixing $h_0,H,h_3$. Over
+$K_0(h_0,H,h_3)$ the geometric groups of the different fixed tags
+act independently. For a single tag adjoining $h_0,H$ to
+$K_0(v_\alpha)$ is purely transcendental and leaves its group unchanged.
+Its finite branch values give hyperplanes $v_\alpha=\beta$ with
+$\beta\in K_0$. Other tags have different normals after normalizing
+the coefficient of $h_3$ to one. Inertia at the generic point of such
+a hyperplane acts trivially on the other groups and projects to the
+usual inertia in the indicated tag. This follows also by extending
+the residue field by the independent parameters $h_0,H$ in a local
+parameter $v_\alpha-\beta$.
+
+Finite inertia groups normally generate the group of each tag.
+The quotient by their normal closure has only infinity as possible
+branch point and is tame, since the group embeds in a product of
+symmetric groups of degrees less than $p$. A connected tame cover of
+the projective line of degree $e>1$ with only infinity ramified is
+impossible: Riemann--Hurwitz gives $2g-2\le-2e+e-1<-2$.
+Conjugating the supported inertia groups proves independence. Two
+extensions of the prescribed low lift on the roots for one tag
+differ by a geometric element for that tag. We can now realize all
+the prescribed actions together. The $u_i$ are determined by the
+triangle and the target, so moving a root moves its inverse image.
+
+
+It remains to correct the retained nonfixed components. Keep one copy
+of each distinct dual curve $[c:L:-1:R]$ over $K_0$. Each is preserved
+by the lift since its source component is preserved and interpolation
+is defined over the base. The high target gives a hyperplane with
+coefficients $(h_0,H\tr,h_3,1)$. Each curve of degree $b$ has $b$
+distinct points in the generic section, with geometric group
+$\Perm_b$ by \cite[Theorem~2 and Section~2]{Entin}. Indeed a nonlinear
+curve of degree $b<p$ in odd characteristic is reflexive by the
+generic tangent contact criterion there.
+
+This group can be used even after requiring every retained fixed root
+to stay in place. Each curve's variety of tangent hyperplanes is an
+irreducible hypersurface. By reflexivity and biduality it is nonlinear
+and distinct from the other tangent hypersurfaces. In particular
+it meets the chosen chart. At its generic point there is one ordinary
+tangency and all other contacts are simple by the separable birational
+conormal projection and the order-two contact in \cite[Section~2]{Entin}.
+Hyperplanes through a singular point or a point shared by different
+curves lie on finitely many linear divisors, as do all finite branch
+loci for fixed tests. None contains this hypersurface. Thus inertia
+gives a transposition in just this curve, fixing the other sections
+and the fixed roots. Locally at the smooth contact point, perturb
+the hyperplane by a form nonzero there. The equation has order two
+in the local curve parameter and its constant term varies to first
+order. This gives quadratic ramification, while all simple contacts
+lift unramifiedly.
+
+Conjugating supplies $\Perm_b$ independently on each section. Compose
+with a geometric element making every section action a $b$-cycle.
+Since $b\ge2$ and actual entries map equivariantly to section points,
+they all move, even for many-to-one parametrizations. All these
+corrections fix $K_0$ and leave interchanged components interchanged.
+\end{proof}
+
+\section{Conjugate poles and the first hypothesis}\label{sec:poles}
+
+For $x\ne0$ fixed by an automorphism $\tau$ write $\chi_\tau(x)$ for
+its sign on $\sqrt{x}$. On $k^\times$ this is $\chi$ for a lift of
+Frobenius. A test's components are retained exactly when
+$\chi_\tau(\Delta)=\sigma$. When $s\ne0$ the plane $\one^\perp$ has
+determinant class $\lambda_1\lambda_2\lambda_3/s$. Its two null lines
+are conjugate over $k$ precisely if
+\begin{equation}\label{eq:nonsplit}
+                 \chi(-s)\sigma=-1 .
+\end{equation}
+In this case we call the plane nonsplit.
+
+\begin{lemma}[Poles]\label[lemma]{lem:poles}
+If all retained fixed components for one tag have $s\ne0$ with
+nonsplit plane, the low lift extends to move every root for that tag.
+\end{lemma}
+\begin{proof}
+Over $K_0$ write the triangle on one component as
+\begin{equation}\label{eq:torus}
+ X_i=Z+tA_i U+t^{-1}B_i' V,\qquad
+ Z=(S-S_0)/s,\quad t\ne0 ,
+\end{equation}
+where $A,B'$ span the two null lines and $U,V$ are independent
+planar vectors \cite[Lemma~4]{Lines}. The lift on the component
+interchanges the two omitted points on its smooth completion:
+the pole in direction $A$ goes to the one in direction $B'$.
+A nonconstant $R$ is Laurent and must have a pole at both points
+by invariance. Extend the low lift coefficientwise in the complete
+Laurent series field in $1/v_\alpha$ and then to an algebraic
+closure. It preserves the valuation by uniqueness of its extension.
+Each solution specializes to a pole since $v_\alpha$ has negative
+valuation. A fixed solution would have a fixed specialization,
+which is impossible. Restriction to the embedded algebraic closure
+of $K_0(v_\alpha)$ gives the assertion for all such components at once.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:main}\textup{(i)}]
+The polynomials
+\[
+ \Delta=s\det(T-T_0)-(S-S_0)\tr\operatorname{adj}(T-T_0)(S-S_0)
+\]
+are absolutely irreducible and nonassociate for different records
+$(s,S_0,T_0)$ as verified in \cite[Section~5]{Lines}. For $s\ne0$
+translate the matrix variable by the centered rank-one term. For
+$s=0$ use primitivity of the linear form in the matrix entries.
+The common cubic term fixes the normalization, and the three
+bidegrees of the degree-two terms recover the record. Their classes
+are therefore independent modulo squares over $\bar k(S,T)$. Start
+with any lift of Frobenius and compose with a geometric automorphism
+in the multiquadratic extension to make
+\[
+ \chi_\tau(\Delta)=
+ \begin{cases}
+ -\sigma,& s=0,\\
+ -\chi(-s),&s\ne0
+ \end{cases}
+\]
+on all fixed tests. The first prescription is consistent by (i).
+The only retained fixed components satisfy \eqref{eq:nonsplit}.
+Apply \cref{lem:poles,lem:combine,lem:twist}.
+\end{proof}
+
+
+\section{A common lift on the first five coordinates}\label{sec:common}
+
+Assume (ii). Fix $b\in k^\times$ with $\chi(b)=\eta$. Let $W$ be
+a column of length two, $T_*$ a symmetric two-by-two matrix, with
+all five coordinates independent over $k$. In a Laurent series
+field with parameter $z$ put
+\begin{equation}\label{eq:embed}
+ S=z^{-1}W,\qquad T=z^{-4}T_*,\qquad
+ W_z=W-zS_0,\qquad T_z=T_*-z^4 T_0 .
+\end{equation}
+This is an embedding of $F_0$: adjoining $z$ gives just the
+transcendental extension $k(S,T,z)=k(W,T_*,z)$ before completion.
+Use $\mathcal F=\overline{k(W,T_*)}$ as residue field. Fix inside
+$\overline{\mathcal F((z))}$ a copy of $K_0$ over the embedded $F_0$.
+For a vector $W$ write $\ell_W=(-W_2,W_1)$ and put
+$Q=\ell_W T_*\ell_W\tr$.
+
+Choose a lift $\tau$ on $\mathcal F$ fixing $W,T_*$ and satisfying
+\begin{equation}\label{eq:signs}
+ \chi_\tau(-\det T_*)=-1,\qquad
+ \chi_\tau(Q)=\eta,\qquad
+ \chi_\tau(b\ell T_*\ell\tr)=-1
+\end{equation}
+for every $k$-linear factor $\ell$ of every type I form $F$ in
+\cref{eq:types} below. The forms can be read off from the tests
+before choosing the lift. Proportional rows give the same condition.
+The determinant, the primitive linear polynomial $Q$ in the entries
+of $T_*$, and the distinct constant-direction linear forms in $T_*$
+are pairwise nonassociate irreducibles over $\bar k$. Thus the
+geometric square classes are independent. This gives the required
+lift by the same multiquadratic argument as in part (i).
+
+Extend coefficientwise fixing $z$ and then to the algebraic closure,
+and restrict to $K_0$. The extension preserves valuation and induces
+the chosen residue action. For a unit the sign on its square root
+is read on its leading coefficient when it is fixed by the lift,
+by uniqueness of lifting a simple root. The leading term of $\Delta$
+is $z^{-8}s\det T_*$ for $s\ne0$ and $-z^{-6}Q$ for $s=0$.
+Thus all retained fixed components with $s\ne0$ have nonsplit plane.
+For $s=0$ exactly those with $\chi(-1)\sigma=\eta$ are retained.
+
+By \cref{lem:combine,lem:poles} it suffices to work with one tag
+whose retained group contains a zero-sum test. Write $d$ for its
+maximum residual degree. Put
+\begin{equation}\label{eq:scale}
+                     v_\alpha=z^{-(3d-2)}v_*,
+\end{equation}
+where $v_*$ is independent over $\mathcal F$. We extend $\tau$ on
+the residue field to $\overline{\mathcal F(v_*)}$ fixing $v_*$. Its
+action on certain residues will be chosen in \cref{sec:III}. Extend
+coefficientwise to Laurent series and to their algebraic closure.
+This can be done compatibly with the already chosen action on
+$K_0$. To see this, every element algebraic over $\mathcal F((z))$
+in $\overline{\mathcal F(v_*)}((z))$ lies in $\mathcal F((z))$,
+by the coefficient argument in \cref{lem:specialize} below. Hence the
+two actions can be combined by linear disjointness for the separable
+closure, with purely inseparable extensions unique. Restrict to an
+algebraic closure of $K_0(v_\alpha)$.
+
+\begin{lemma}\label[lemma]{lem:bound}
+Under any such extension no root on a retained component with $s\ne0$
+can be fixed.
+\end{lemma}
+\begin{proof}
+Suppose a triangle were fixed. The two columns with rows $z^2X_i\tr$
+have pairings $zW_z$ with $\one$ and Gram matrix $T_z$. If a column
+had a pole, divide it by one of its entries of maximal pole order.
+Its nonzero reduction would be a fixed null vector orthogonal to
+$\one$. The two null lines are conjugate and exchanged by the lift,
+so this is impossible. Thus the scaled columns are integral. The
+left side of $R(t)=v_\alpha$ has pole order at most $2d$, whereas
+$3d-2>2d$.
+\end{proof}
+
+\subsection{Zero-sum components}
+
+For a retained test with $s=0$ choose $A,B'$ over $k$ with
+\[
+ \ang{\one}A=0,\quad \ang AA=b,\quad
+ \ang{\one}{B'}=1,\quad
+ \ang A{B'}=\ang{B'}{B'}=0 .
+\]
+Indeed the radical of $\one^\perp$ is spanned by $\one$. In a basis
+$(\one,A,B')$ with the indicated orthogonality and normalization of
+$B'$ the determinant of the form is $-\ang AA$. Thus the square class
+of $\ang AA$ is $-\lambda_1\lambda_2\lambda_3$, allowing the chosen
+$b$ by rescaling. One obtains $B'$ by subtracting its $A$-component
+and then a multiple of $\one$.
+
+Take
+\[
+ V_z=\begin{pmatrix}0\\
+ \displaystyle\frac{\pm\sqrt{\ell_{W_z}T_z\ell_{W_z}\tr/b}}{(W_z)_1}
+ \end{pmatrix},\qquad
+ T_z=Z_zW_z\tr+W_zZ_z\tr+bV_zV_z\tr.
+\]
+There is a unique $Z_z$ since the difference on the right after
+subtracting the last term must vanish on $\ell_{W_z}$ as a quadratic
+form, exactly the condition defining the first two terms. These
+power series are fixed by our lift since $\chi_\tau(Q/b)=1$.
+Put $Y_z(t)=Z_z+tV_z-t^2W_z/(2b)$. The two exact parametrizations are
+\begin{equation}\label{eq:parabola}
+             z^3 X_i=Y_z(t)+z A_i Y'_z(t)+z^2 B_i' W_z .
+\end{equation}
+This follows from \cite[Equation~(6)]{Lines} with original parameter
+$z^{-1}t$, or by taking the pairings in \eqref{eq:gram}. Changing
+the sign of $V_z$ reverses the determinant. Each parametrization is
+injective, since the coefficient on $A$ determines $t$.
+
+Write $Z,V,Y$ for the reductions, with the same choice of $V$ up to
+sign for all tests. Thus $Y(t)=Z+tV-t^2W/(2b)$. For assertions
+invariant under translating $t$, this is the generic triple $Z,V,W$.
+Indeed for arbitrary independent frame variables one can translate
+$t$ uniquely to make $V_1=0$ when $W_1\ne0$. With that normalization,
+$Z,V_2,W$ are independent since they recover the five independent
+entries of $T_*,W$ and are algebraic over them. The other sign of
+$V$ changes $Y(t)$ to $Y(-t)$.
+
+Let $C_i$ be the homogeneous parts of degree $d$ of the three
+residuals. At least one is nonzero by (ii). Set $F=\sum C_i$,
+$G=\sum A_i C_i$. If both vanish then $C_i=\lambda_i C$ for one
+nonzero binary form $C$, since $(\lambda_i)$ spans the common kernel
+of the two rows $\one\tr,A\tr$. For a directional derivative $D_U$
+write
+\[
+ P_C(t)=D_W C(Y(t))+\frac b2 D^2_{Y'(t)} C(Y(t)).
+\]
+The types, degrees in $t$, and reductions of $z^w R$ are
+\begin{equation}\label{eq:types}
+\begin{array}{cclcc}
+ &\text{condition}&\text{reduction}&\deg_t R&w\\ \hline
+ \mathrm I& F\ne0 & F(Y)&2d&3d\\
+ \mathrm{II}& F=0,\ G\ne0 & \frac{\dd}{\dd t}G(Y)&2d-1&3d-1\\
+ \mathrm{III}& F=G=0 & P_C(t)&2d-2&3d-2 .
+\end{array}
+\end{equation}
+Indeed expand \eqref{eq:parabola} in each $C_i$ through order two,
+keeping $Y_z$ in the Taylor coefficients before reducing. The
+constant term is $F(Y_z)$ and the linear term is $zG(Y_z)'$.
+In the last case $\sum\lambda_i B_i'=1$ and
+$\sum\lambda_i A_i^2=b$ give the stated second-order coefficient.
+Each factor $zA_iY'_z$ or $z^2 B_i'W_z$ lowers the possible $t$-degree
+by one or two. Lower residual degrees have pole order at most $3d-3$
+and $t$-degree at most $2d-2$. These are therefore upper bounds on
+degrees, with equality already on reduction, as the following
+specialization with an independent vector $U$ shows:
+\begin{equation}\label{eq:collinear}
+\begin{aligned}
+ Z=U,\quad V=0,\quad W=-2bU,\qquad &Y=(1+t^2)U,\\
+ F(Y)&=F(U)(1+t^2)^d,\\
+ G(Y)'&=2dG(U)t(1+t^2)^{d-1},\\
+ P_C(t)&=2bdC(U)(1+t^2)^{d-2}\big((d-2)t^2-1\big).
+\end{aligned}
+\end{equation}
+
+Every root of $R(t)=v_\alpha$ is integral by \eqref{eq:scale} and
+the unit leading coefficient after scaling. In type I its reduction
+satisfies $F(Y)=0$. Here $Y$ never vanishes as a vector: otherwise
+$T_*=YW\tr+WY\tr+bY'(Y')\tr$ would be singular. A fixed reduction
+would thus determine a unique zero direction of $F$ fixed by
+Frobenius, hence a $k$-rational direction. Its linear factor $\ell$
+would give $\ell Y(t)=0$. The discriminant of this quadratic is
+$\ell T_*\ell\tr/b$ with sign $-1$ by \eqref{eq:signs}. This rules
+out every fixed root of type I.
+
+
+\section{Specialization and type III}\label{sec:III}
+
+\begin{lemma}[Geometric specialization]\label[lemma]{lem:specialize}
+Let $L$ be algebraically closed and $e$ a series variable. Let a
+finite family of polynomials $P_i(t)\in L[[e]][t]$ preserve their
+degrees on reduction. Suppose the reduced equations
+$\overline P_i(t)=v$ are separable with $v$ an independent variable.
+On these lists the geometric group over $\overline{L((e))}(v)$
+of $P_i(t)=v$ contains the joint group of the reductions over $L(v)$,
+under a suitable labeling.
+\end{lemma}
+\begin{proof}
+Let $E/L(v)$ be the joint splitting field on reduction. In $E[[e]]$
+lift all roots uniquely by Hensel's lemma. The coefficientwise actions
+of $\Gal(E/L(v))$ give the stated permutations. They can be extended
+fixing $\overline{L((e))}$ pointwise. Indeed $L((e))$ is relatively
+algebraically closed in $E((e))$. For a nonzero series algebraic over
+$L((e))$, scale by a power of $e$ to make it a unit. Clear and normalize
+a polynomial relation so at least one coefficient is a unit. Reduction
+makes the leading coefficient of the series algebraic over $L$, hence
+in $L$. Subtract the leading term and repeat for every coefficient.
+It follows that $E((e))$ is linearly disjoint from the separable
+closure of $L((e))$ over $L((e))$, by the Galois intersection
+criterion. Extend the automorphisms fixing that separable closure.
+Purely inseparable elements have unique images, so the whole
+algebraic closure of the constants is fixed.
+\end{proof}
+
+In particular, to use \eqref{eq:collinear}, first work in free frame
+variables, before normalizing $V_1$. Set
+\[
+ Z=U+eZ',\qquad V=eV',\qquad W=-2bU+eW',
+\]
+where $U,Z',V',W'$ have independent coordinates in an algebraically
+closed field $L$ over $\bar k$. The perturbed variables are algebraically
+independent. The lemma embeds the specialized joint group into that
+over enlarged generic coefficients, hence into the original geometric
+group, since extending coefficients can only restrict permutations
+of the same roots. Normalizing by a translation of $t$ and changing
+signs by $t\mapsto-t$ only relabel the roots. A simple critical point
+whose value is shared by no other critical point also persists in
+these deformations when the derivative retains degree. It lifts
+uniquely, and all critical points are integral, so another with
+the same value would reduce to the same simple root.
+
+\begin{lemma}\label[lemma]{lem:third}
+One can choose the extension on $\overline{\mathcal F(v_*)}$ so that
+every root of every retained type III equation moves.
+\end{lemma}
+\begin{proof}
+It suffices to move all roots of $P_C(t)=v_*$ in the residue field,
+by integrality and \eqref{eq:types}. Equal forms $C$ give identical
+limiting lists up to the equivariant change $t\mapsto-t$, regardless
+of translations, so retain one copy of each. By the specialization
+lemma it suffices to exhibit a subgroup in the collinear specialization
+which can turn any initial permutation on each list into a derangement
+(a permutation without fixed points), separately on the different lists.
+
+Put $k'=d-1\ge2$. After division by $2bdC(U)$ the specialized
+polynomial is $h(t^2)$, where
+\[
+ h(u)=(1+u)^{k'-1}\big((k'-1)u-1\big),\qquad
+ h'(u)=k'(k'-1)u(1+u)^{k'-2}.
+\]
+We recall that a finite branch with ramification indices $e_i$
+gives an inertia permutation of those cycle lengths. Here every
+degree is less than $p$, so ramification is tame. Over algebraically
+closed coefficients this also follows by extracting the $e_i$-th
+root of a unit in a local parameter.
+
+The nonzero finite branch value $-2bdC(U)$ gives a single $4$-cycle
+at $t=0$ and is unramified in every other list: the forms evaluated
+at a generic $U$ are nonzero and distinct. On the $k'$ pairs
+corresponding to $u=t^2$, the group is $\Perm_{k'}$. Indeed the map
+$h$ gives a transitive action, a transposition over $-1$, and a
+$(k'-1)$-cycle fixing one letter over zero when $k'\ge3$. This
+makes the action doubly transitive and the conjugate transpositions
+generate the symmetric group. For $k'=2$ this is immediate.
+
+Let $H_C$ be generated by the conjugates in the joint group of the
+supported $4$-cycle. It acts only on this list, projects onto the
+full group on pairs, and contains all even collections of flips of
+pairs: the square of the $4$-cycle flips two pairs and we may conjugate.
+When $k'\ge3$ this yields transitivity both on letters and on ordered
+pairs of letters lying in different blocks. Two signs can be adjusted
+using a third block.
+
+For any permutation $\pi$ of these $2k'$ letters, the mean number of
+fixed points of $H_C\pi$ is one by transitivity. The orbit just found
+has $4k'(k'-1)$ elements, more than half of all $2k'(2k'-1)$ ordered
+pairs of distinct letters. It therefore meets its image under $\pi$.
+Some element of the coset fixes at least two letters, so some other
+element fixes none. For $k'=2$ the cyclic group of the $4$-cycle
+alone works. Identify the letters with $\Z/4\Z$. The four differences
+$x-\pi(x)$ sum to zero modulo four and cannot exhaust the four
+residues, whose sum is two. A missing difference gives the required
+rotation.
+
+The supported subgroups can be used independently. Beginning with
+any extension fixing $v_*$, compose with these geometric actions in
+the generic residue group. This proves the lemma.
+\end{proof}
+
+
+\section{The odd-degree lists}\label{sec:II}
+
+We now have a lift on the roots for one affine tag which succeeds on
+all retained fixed components except possibly type II. We correct it
+by an element over $K_0(v_\alpha)$. This step concerns geometric
+monodromy in an independent variable, separate from the choice of
+lift in \eqref{eq:scale}. Put $n=2d-1$, an odd integer at least five.
+
+\begin{lemma}\label[lemma]{lem:groups}
+Each type II component has group $\Perm_n$ and an inertia
+transposition at a finite branch value of $v_\alpha$ of pole order
+$3d-1$ in $z$. Each type I group contains a transposition. For a
+retained component with $s\ne0$, either its degree is at most
+$2d-2$, or all finite branch values have pole order at most $2d$.
+\end{lemma}
+\begin{proof}
+First consider $t(1+t^2)^{d-1}$ in \eqref{eq:collinear}. Its group
+is transitive since the rational map has degree $n$. The inertia at
+zero has cycle lengths $(d-1,d-1,1)$. Any block containing the fixed
+letter is invariant under this element. If it contains one more
+letter it has size at least $d$, impossible for a proper block of
+a transitive group on $2d-1$ letters. The group is primitive.
+At $t^2=-1/(2d-1)$ the two critical points are simple with opposite
+nonzero values. All other critical points have value zero.
+Thus there is a transposition. A primitive group with a transposition
+is symmetric: join the pairs exchanged by all conjugates, use
+primitivity to see that the graph is connected, then generate all
+transpositions along paths.
+
+Apply \cref{lem:specialize} first in the collinear deformation and
+then to $z^{3d-1}R(t)=v$, with $v$ an independent variable. In
+this second application we change coordinates by $v=z^{3d-1}v_\alpha$
+over the enlarged low field. We do \emph{not} reduce the element
+$zv_*$ from \eqref{eq:scale}. The geometric group over $K_0(v_\alpha)$
+contains the resulting permutations by restriction from the
+enlarged coefficients, using the embedding \eqref{eq:embed}. The
+isolated simple critical point with nonzero value persists through
+both deformations as above. Its lifted value for $v$ is a unit.
+The corresponding value for $v_\alpha$ therefore has pole order
+$3d-1$, and the ordinary isolated contact gives a transposition.
+Likewise the type I limit $(1+t^2)^d$ has a simple critical point at
+zero of value one, different from all the other critical values.
+Applying the lemma twice, now scaling by $z^{3d}$ in the second
+application, gives the type I assertion.
+
+For $s\ne0$, use \eqref{eq:torus} on the scaled points $z^2X_i$.
+Their center is $zW_z/s$, and the centered matrix is
+$T_z-z^2W_zW_z\tr/s$. The two frame vectors for the scaled points
+can be chosen integral with independent reductions. Indeed the
+associated binary quadratic factors into two distinct linear forms
+on reduction, which lift by Hensel. Their product, up to a constant,
+gives the centered matrix as $\ang A{B'}(UV\tr+VU\tr)$, with the
+two assignments giving the two components. Neither direction of the
+reduced factors can be a zero of a prescribed nonzero binary form
+over $\bar k$, by genericity of $T_*$.
+
+Let $C_i$ again denote degree-$d$ parts, allowing all to be zero
+here. The extreme coefficients at $t^d$ and $t^{-d}$ of $z^{2d}R$
+are evaluations on the frame vectors of
+\[
+           \sum_i A_i^d C_i,\qquad \sum_i (B_i')^d C_i .
+\]
+These forms are conjugate up to a nonzero scalar by nonsplitting.
+If both are zero the Laurent exponents are between $1-d$ and
+$d-1$. Otherwise both coefficients are units, and all other
+coefficients are integral. Multiplying the derivative of $z^{2d}R$
+by $t^{d+1}$ gives a polynomial with unit leading and constant
+terms, so all its roots are units. The two omitted points are poles.
+All finite critical values of $R$ consequently have pole order at
+most $2d$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:diagonal}
+There is a geometric correction deranging every type II list and
+fixing pointwise the roots on all the other retained fixed components
+of this tag.
+\end{lemma}
+\begin{proof}
+Here deranging a list means that the \emph{composition} with the
+previous lift has no fixed point. In the finite joint geometric group
+let $N_0$ be the kernel on the retained $s\ne0$ lists of degree $2d$.
+Inertia from \cref{lem:groups} at a type II branch of pole order
+$3d-1$ fixes all these lists, since they are unramified there and
+$3d-1>2d$. It projects to a transposition on that type II list.
+Thus $N_0$ projects onto $\Perm_n$ on every type II list by normality.
+
+Impose pointwise fixation also on all other retained non-type-II
+lists, giving a normal subgroup $N\subseteq N_0$. We claim
+$N_0/N$ has no composition factor $\Alt_n$. For lists of degree at
+most $2d-2=n-1$ the order alone suffices, since $(n-1)!<n!/2$.
+A type I group in degree $2d$ is either primitive, hence $\Perm_{2d}$
+by \cref{lem:groups}, or imprimitive. In the first case the factors
+are $\Alt_{2d}$ and a cyclic group of order two. In the second case
+the action on blocks and every within-block action have degree at
+most $d$. The kernel on blocks embeds in a product of symmetric
+groups of degree at most $d$. Projecting away one coordinate at a
+time bounds the orders of the resulting factors by $d!$.
+
+The images of $N_0$ on those lists are normal in their respective
+groups, so their composition factors occur among the factors just
+considered. The quotient $N_0/N$ is a subdirect product of those
+images. Project away one coordinate: the kernel is isomorphic to a
+normal subgroup of the omitted factor by surjectivity there. This
+proves the claim by induction. It follows that the image of $N$ on
+each type II list contains $\Alt_n$, since its quotient in $\Perm_n$
+is an image of $N_0/N$.
+
+The commutator subgroup $[N,N]$ projects onto $\Alt_n$ on each such
+list. Its image is a product of diagonals of this nonabelian simple
+group. Indeed, for a subdirect subgroup of a power of a simple group,
+project off the last factor. The kernel is either that factor or
+trivial. In the latter case the last coordinate is a surjective
+homomorphism from the preceding product of diagonals. The factors
+have commuting normal images, so just one maps onto the last factor,
+by an automorphism. This proves the description inductively.
+
+For odd $n\ge5$ the automorphisms of $\Alt_n$ are induced by
+permutations of the letters \cite[Theorem~11.2]{Lyons}. Relabel to
+make the diagonals literal. The previous lift preserves each retained
+list and normalizes the geometric group, both kernels, and their
+commutator. Within a diagonal it therefore acts by identical
+permutations, since the centralizer of $\Alt_n$ in $\Perm_n$ is
+trivial (the stabilizer of a letter fixes only that letter). Multiply
+in each diagonal to obtain an $n$-cycle for even parity, or a
+transposition times a disjoint $(n-2)$-cycle for odd parity. Both
+are derangements. The multiplier lies in the indicated commutator
+image and fixes all protected roots.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:main}\textup{(ii)}]
+Use the common low lift of \cref{sec:common}. For each tag with a
+retained zero-sum component use \cref{lem:third} in \eqref{eq:scale}.
+By \cref{lem:bound} and the type I discriminant argument, the only
+remaining possible fixed roots are of type II. Apply
+\cref{lem:diagonal}. For the other tags use \cref{lem:poles}. All
+these choices agree on $K_0$ even when $d$ varies between tags.
+Now \cref{lem:combine,lem:twist} finish the proof.
+\end{proof}
+
+
+\section{An integer consequence and its scope}
+
+For $q=p$ prime, take the nine digits of the residue modulo $p^9$,
+from least to most significant, and apply any one invertible linear
+map over $\F_p$ common to all integers. Write $\pi$ for this digit map.
+Let $\mathcal A\subseteq\Z_{\ge0}$ represent every sufficiently large
+integer as a sum of three members. No energy bound is assumed.
+
+\begin{corollary}[Elements outside the pieces]\label[corollary]{cor:integer}
+Let $U$ be a union of $\ell\ge1$ pieces. For every unordered triple
+with repetition include all $3^8$ translations from possible internal
+carries, in the same linear coordinates. Suppose the resulting
+$m=3^8\binom{\ell+2}3\le c_D\log p$ tests satisfy either hypothesis
+of \cref{th:main}. Write
+\[
+ N=\sz{\mathcal A\cap[0,p^9)},\qquad
+ O=\sz{\{a\in\mathcal A\cap[0,p^9):\pi(a)\notin U\}} .
+\]
+Then for all sufficiently large $p$ depending on $D,\mathcal A$,
+\[
+               \frac ON\ \ge\ \frac{1}{24\ell^3 K_D^m}.
+\]
+In particular if $D=3$ a bounded number of such pieces cannot contain
+a fraction tending to one of these prefixes, even with changing
+weights, translations and coordinates.
+\end{corollary}
+
+\begin{proof}
+The internal carries lie in $\{0,1,2\}$ and the final carry is
+discarded \cite{Dot,Sections}. Thus every sum using only members
+whose digit vectors lie in $U$ has its digit vector in a test.
+At least $p^9/K_D^m$ residues are missed. By taking $c_D$ small in
+\cref{th:main}, this lower bound tends to infinity uniformly, so the
+finitely many initial exceptions to coverage account for at most
+half of it. Each of the remaining missed residues, read as an integer
+in $[0,p^9)$, needs a triple from the prefix by nonnegativity, with at
+least one entry counted by $O$. Hence
+\[
+                 3ON^2\ge p^9/(2K_D^m).
+\]
+If $N>(3/2)\ell p^3$ then $O>N/3$ since the digit map is injective
+on this interval. Otherwise divide by $3N^3$ and use
+$6(3/2)^3<24$.
+\end{proof}
+
+Erd\H os \cite{Erdos,Catalogue} asks for every order $r\ge2$ whether
+some basis has $\sum_{n\le X} f_{r,\mathcal A}(n)^2=O_r(X)$, counting
+ordered representations with repetitions. The corollary excludes
+concentration on a family of digit sets even though a single spanning
+piece has third energy $O_D(p^9)$ by \cite[Theorem~1]{Lines}.
+We do not know how to deduce concentration of this sort from a
+second-moment bound. Within the model, the remaining cases involve
+conflicting determinant signs at zero weight sum and incompatible
+residual degrees for the same affine tag.
+
+\commentary{Checks and disclosure}
+The program \texttt{checks/degeneration.py} reconstructs the cubic
+expansions by interpolation, checks the normalized Gram frames and
+enumerates the possible parity corrections on five letters.
+The program \texttt{checks/degrees.py} checks further degrees,
+both square classes of $b$, the collinear reductions and small
+permutation cases. These are finite tests. No point of the proof
+uses extrapolation from them. OpenAI Codex (GPT-6) developed the
+arguments, notes and programs. Separate AI agents examined the
+arguments adversarially. No human peer review or formal verification
+is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Erdos}
+P.~Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey of problems in combinatorial number theory}.
+\emph{Annals of Discrete Mathematics} \textbf{6} (1980), 89--115,
+p.~99, question (10).
+\bibitem{Catalogue}
+T.~F. Bloom, \href{https://www.erdosproblems.com/1192}{Erd\H os Problem 1192}.
+See the \href{https://erdosproblemaday.com/problem/1192}{submission tracker}.
+\bibitem{Lines}
+J.~C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-1192-multiscale-packings/blob/2265cb67a927324d51d711cb0a92a4f63907e162/surfaces.pdf}{Third energy and coverage for polynomial families of lines over a plane}.
+Research note, 23 December 2026.
+\bibitem{Sections}
+L.~L\'opez Sanz,
+\href{https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c/sections.tex}{Hyperplanes missing a union of curves and a family of additive bases}.
+Research note, 2026. See Theorem~1 and Sections~2 and~9.
+\bibitem{Entin}
+A.~Entin,
+\href{https://arxiv.org/abs/1805.05454}{Monodromy of hyperplane sections of curves and decomposition statistics over finite fields}.
+Theorem~2 and Section~2.
+\bibitem{GJVZ}
+Z.~Guo, B.~L. Volk, A.~Jalan and D.~Zuckerman,
+\href{https://arxiv.org/abs/2211.14497}{Extractors for images of varieties}.
+Section~4 and Appendix~A.
+\bibitem{CM}
+A.~Cafure and G.~Matera,
+\href{https://arxiv.org/html/math/0405302v1}{Improved explicit estimates on the number of solutions of equations over a finite field}.
+\emph{Finite Fields and Their Applications} \textbf{12} (2006), 155--185.
+\bibitem{Signed}
+OpenAI Codex and C.~Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/signed/}{The number of signed translates needed to cover a group}.
+Research notes, 2026.
+\bibitem{Dot}
+DotCSV,
+\href{https://erdosproblemaday.com/submission/32s2ce}{Products of unrelated varieties in finite tori and a restriction on additive bases}.
+Online submission, 2026.
+\bibitem{Lyons}
+R.~Lyons,
+\href{https://sites.math.rutgers.edu/~lyons/math555/nnotes.pdf\#page=42}{Notes for Math 555, Finite group theory}.
+Rutgers University, Spring 1999, Theorem~11.2.
+\end{thebibliography}
+\end{document}

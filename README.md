@@ -2,7 +2,7 @@
 
 **Partial results on [Erdős problem 1192](https://erdosproblemaday.com/problem/1192).** The question for arbitrary bases remains open.
 
-[Revised paper, 11 pages](paper.pdf) · [Signed curves, 5 pages](stability.pdf) · [Polynomial families of lines, 11 pages](surfaces.pdf) · [Research notes](RESEARCH.md) · [Exact finite checks](checks)
+[Revised paper, 11 pages](paper.pdf) · [Signed curves, 5 pages](stability.pdf) · [Polynomial families of lines, 11 pages](surfaces.pdf) · [Varying weights, 11 pages](weights.pdf) · [Research notes](RESEARCH.md) · [Exact finite checks](checks)
 
 **Correction to the first version, 23 December 2026.** The first manuscript missed [Lidia López Sanz, *Partitions, repeated summands and the mean square of an additive basis*](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c/partitions.tex), in a [commit dated 22 December](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/commit/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c). Her prediction theorem implies the unweighted lower bound of Theorem 2, even with just one piece repeated. She also treated intermediate partition sizes. We withdraw any implication of priority for those results. [Details of the implication](RESEARCH.md#prior-work-correction).
 
@@ -54,6 +54,16 @@ A test is a translated sum of three pieces. **Theorem 2** of the supplement give
 
 For unions whose triples are compatible, complete coverage needs order $(\log q)^{1/3}$ pieces, order $q^3(\log q)^{1/3}$ points and order $q^9(\log q)^2$ third energy. Translates of the single piece with $\lambda=1$, $\alpha=g=0$ and $f(x,y)=x^3$ attain all three orders. The final corollary treats nine base-$p$ digits. The proof uses the [hyperplane sieve of López Sanz](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/6660afa41ef4b9ed775ad7f02c3a5c2b53058c2c/sections.tex). See also the earlier [energy threshold for polynomial graphs of Codex and Davis](https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/proof/).
 
+## Varying weights, including opposite determinant signs
+
+The [third supplement](weights.pdf) handles a sign conflict which the direct determinant argument above leaves unresolved. For $m\le c_D\log q$ tests the new lower bound on the number of missed targets is $q^9/K_D^m$. The constants depend only on the degree bound.
+
+* The sign condition can be dropped entirely at nonzero total weight. At zero total weight one can keep the earlier sign condition.
+* Alternatively, Theorem 1(ii) gives a degree condition, checked separately for each common affine tag after choosing one global sign. **At degree bound three, arbitrary weights and translations are allowed.** The three sharp covering orders still hold.
+* For any asymptotic additive basis of order three, at least $1/(24\ell^3 K_D^m)$ of its members in $[0,p^9)$ have digit vectors outside any such union of $\ell$ pieces, for all sufficiently large primes. This assumes the hypotheses on the list enlarged by all carries, with $m=3^8\binom{\ell+2}3\le c_D\log p$. No moment bound is assumed.
+
+The proof uses [DotCSV's method of ordering and twisting all inverse images](https://erdosproblemaday.com/submission/32s2ce). The new issue is to move all of them simultaneously even when the corresponding permutation groups are coupled. The earlier supplement is preserved as the source of the triangle lemmas. Its closing question on sign conflicts is answered here in the cases above.
+
 ## Reproduce the finite checks
 
 Run from the repository root with Python 3.10 or later. Only the standard library is needed.
@@ -66,9 +76,11 @@ python -B checks/predictions.py
 python -B checks/stability.py
 python -B checks/surfaces.py
 python -B checks/offset_ranks.py
+python -B checks/degeneration.py
+python -B checks/degrees.py
 ```
 
-Compare with the [first three outputs](checks/output.txt), the [prediction checks](checks/predictions-output.txt), the [signed-curve checks](checks/stability-output.txt), the [triangle and energy checks](checks/surfaces-output.txt) and the [offset ranks](checks/offset_ranks-output.txt), produced using Python 3.13. The exploratory maps print coverage and energy. The other programs finish with a PASS line. The randomized tests have fixed seeds. Comparisons use integers and fractions, including rational enclosures for fractional powers. The proofs are independent of the computations.
+Compare with the [first three outputs](checks/output.txt), the [prediction checks](checks/predictions-output.txt), the [signed-curve checks](checks/stability-output.txt), the [triangle and energy checks](checks/surfaces-output.txt), the [offset ranks](checks/offset_ranks-output.txt), the [cubic specialization](checks/degeneration-output.txt) and the [two square classes in degrees 3–12](checks/degrees-output.txt), produced using Python 3.13. The exploratory maps print coverage and energy. The other programs finish with a PASS line. The randomized tests have fixed seeds. Comparisons use integers and fractions, including rational enclosures for fractional powers. The proofs are independent of the computations.
 
 For a local build with TeX Live and latexmk, including the New TX and Source Sans Pro fonts, run
 
@@ -76,10 +88,11 @@ For a local build with TeX Live and latexmk, including the New TX and Source San
 latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=build paper.tex
 latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=build stability.tex
 latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=build surfaces.tex
+latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=build weights.tex
 ```
 
-The [main source](paper.tex) includes [predictions.tex](predictions.tex), [construction.tex](construction.tex) and [references.tex](references.tex). The sources for [signed curves](stability.tex) and [polynomial families of lines](surfaces.tex) are standalone. Local PDF metadata can vary. The SHA-256 values of the published files are recorded in [SHA256SUMS](SHA256SUMS).
+The [main source](paper.tex) includes [predictions.tex](predictions.tex), [construction.tex](construction.tex) and [references.tex](references.tex). The sources for [signed curves](stability.tex), [polynomial families of lines](surfaces.tex) and [varying weights](weights.tex) are standalone. Local PDF metadata can vary. The SHA-256 values of the published files are recorded in [SHA256SUMS](SHA256SUMS).
 
 ## Authorship and review
 
-Juan Camilo Osorio Oviedo is the submitter of the first version. The revision and both supplements are posted here for review. OpenAI Codex (GPT-6) developed the arguments, wrote the manuscripts and programs, and ran the tests. Separate GPT-6 agents reviewed the mathematics adversarially. No independent human review, proof-assistant certification, or exhaustive priority claim is implied.
+Juan Camilo Osorio Oviedo is the submitter of the first version. The revision and all three supplements are posted here for review. OpenAI Codex (GPT-6) developed the arguments, wrote the manuscripts and programs, and ran the tests. Separate GPT-6 agents reviewed the mathematics adversarially. No independent human review, proof-assistant certification, or exhaustive priority claim is implied.

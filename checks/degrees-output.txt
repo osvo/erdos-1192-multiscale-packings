@@ -1,0 +1,8 @@
+p 59 b 1 chi 1 degrees 3..12, grids 60
+p 59 b 2 chi -1 degrees 3..12, grids 60
+p 103 b 1 chi 1 degrees 3..12, grids 60
+p 103 b 3 chi -1 degrees 3..12, grids 60
+pairs 2 group 4 cosets 6 minimum derangements 1
+pairs 3 group 24 cosets 30 minimum derangements 7
+pairs 4 group 192 cosets 210 minimum derangements 65
+PASS: both signs, leading terms, collinear polynomials, small cosets

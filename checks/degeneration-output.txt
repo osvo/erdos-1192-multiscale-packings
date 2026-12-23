@@ -1,0 +1,7 @@
+p 19 nonsplit choices 1 normalized frames 153 polynomial grids 30+30+30
+p 23 nonsplit choices 1 normalized frames 231 polynomial grids 30+30+30
+p 31 nonsplit choices 1 normalized frames 435 polynomial grids 30+30+30
+p 43 nonsplit choices 1 normalized frames 861 polynomial grids 30+30+30
+p 59 nonsplit choices 1 normalized frames 1653 polynomial grids 30+30+30
+A5 corrections per even, odd lift: 24 20
+PASS: Gram scaling, three leading polynomials, quartic derivative, permutations
