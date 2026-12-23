@@ -1,0 +1,53 @@
+$ python -B checks/packing.py
+mixed boxes | support score 55/384 | collision score 55/384
+Walsh | r 2 | seed 119202 | E_r 4308808 | exact collision score / C 12269766622997/40663013916672
+Walsh | r 3 | seed 119203 | E_r 274962733456 | exact collision score / C 1070043152327844046117/7971452647732924121088
+Walsh | r 4 | seed 119204 | E_r 18014495716780672 | exact collision score / C 22958444130717393732845895475/356528655164183337883712618496
+Walsh | r 5 | seed 119205 | E_r 1180591845295308411136 | exact collision score / C 10220789705930479903579389466847088043/323002464418827281209562407005377789952
+PASS packing
+
+$ python -B checks/construction.py
+lift | r 2 | a 1 | modular 99 | integer 99
+lift | r 2 | a 2 | modular 99099 | integer 67919
+covered integer interval 26136 52271 | block size 9171
+lift | r 3 | a 1 | modular 88 | integer 88
+lift | r 3 | a 2 | modular 34672 | integer 24680
+lift | r 3 | a 3 | modular 56072368 | integer 29978200
+covered integer interval 340736 681471 | block size 50012
+two steps | packet sizes tested 979
+prime 101 | cyclic subset size 13 | joint minimizing multiplier 95
+spacing | r 2 | p 3 | modular 189 | integer 161
+spacing | r 2 | p 5 | modular 1625 | integer 1361
+spacing | r 2 | p 7 | modular 6517 | integer 5425
+spacing | r 3 | p 5 | modular 173125 | integer 111697
+PASS construction
+
+$ python -B checks/moment_controls.py
+p model targets covered mixed_energy peak
+5 plain 125 35 545 6
+5 signed 125 55 545 9
+5 sheared 125 70 339 6
+7 plain 343 84 1645 6
+7 signed 343 154 1645 13
+7 sheared 343 211 897 8
+11 plain 1331 286 6941 6
+11 signed 1331 616 6941 21
+11 sheared 1331 828 3741 13
+17 plain 4913 969 26945 6
+17 signed 4913 2329 26945 33
+17 sheared 4913 3030 14279 19
+23 plain 12167 2300 68333 6
+23 signed 12167 5842 68333 45
+23 sheared 12167 7572 35329 25
+31 plain 29791 5456 170221 6
+31 signed 29791 14446 170221 61
+31 sheared 29791 18502 87545 33
+43 plain 79507 14190 460573 6
+43 signed 79507 38872 460573 85
+43 sheared 79507 49610 234007 45
+59 plain 205379 35990 1201181 6
+59 signed 205379 101008 1201181 117
+59 sheared 205379 128017 609471 61
+73 plain 389017 67525 2286433 6
+73 signed 389017 191917 2286433 145
+73 sheared 389017 242665 1155881 75

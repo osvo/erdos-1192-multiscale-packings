@@ -1,0 +1,279 @@
+\section{Attainment and the role of congruences}\label{sec:construction}
+
+We give the details of the upper example to identify exactly which features
+are used. The finite lift, moment estimates and method for combining
+scales are due to \texttt{codex176743}~\cite[Parts I--III]{Lift}.
+Our additional steps identify the pieces at \emph{all} intermediate
+sizes and impose simultaneous residue estimates on the same basis.
+
+\subsection{Finite blocks}
+Let $G_n=(\Z/n\Z)^r$. Choose a fixed prime $\ell>2r$ and start from
+$B_0=G_\ell$. Every target has a representation by $r$ distinct points.
+Fix $r-2$ distinct entries and write the remaining sum as $x+(g-x)$.
+At most $2(r-2)+1$ choices of $x$ are forbidden.
+
+Given such a set $B\subseteq G_n$, choose a prime $p>|B|$ and distinct
+$t_b\in\F_p$ indexed by $b\in B$. Write $w_b=(1,t_b,\ldots,t_b^{r-1})$ and set
+\[
+ B'=\{(b,u w_b):b\in B,\ u\in\F_p\}
+       \subseteq G_n\times\F_p^r\simeq G_{np}.
+\]
+Indeed $|B|=Mn$ throughout, where $M=\ell^{r-1}$, so $p$ is coprime
+to $n$. Given an ordered representation by distinct base points, the
+matrix with their $w_b$ as columns is invertible. This represents every
+new target, still with distinct points.
+
+We recall why the terminal modulus $N$ can be chosen comparable to
+any sufficiently large real $Y$. Put $L=4M\ell$. For $\ell\le Y\le4M\ell^2$
+take $N=\ell$. Otherwise choose $n$ recursively in $[U/L,U]$ for
+$U=\sqrt{Y/(4M)}$, then a prime $Y/(2n)<p\le Y/n$ by Bertrand's postulate.
+Now $p>2Mn$ and $p/n\le4ML^2$, so $N=np\in(Y/2,Y]$. This proves the
+induction with $N\in[Y/L,Y]$. If $n_i$ is the modulus after $i$ lifts, then
+$\log n_i\asymp_r 2^i$ because
+$2Mn_i^2<n_{i+1}\le4ML^2 n_i^2$. All comparison constants are uniform
+in the terminal target.
+
+For $1\le a\le r$ a pair of equal $a$-term sums with $d$ distinct entries
+among its $2a$ positions has exactly $p^{2a-\min(d,r)}$ equal-sum lifts.
+The signed columns in the new variables have rank $\min(d,r)$.
+There are at most $d^{2a}|B|^d$ base pairs with support size $d$.
+For $e_a(B)=E_a(B)/|B|^a$ this gives
+\begin{align}
+ e_r(B') &\le e_r(B)+O_r(1), \label{eq:lift}\\
+ e_a(B') &\le p^{-1}e_a(B)+O_r(1) \quad(1\le a<r).\label{eq:lowerorder}
+\end{align}
+For \eqref{eq:lift} isolate $d<r$ and for \eqref{eq:lowerorder}
+isolate $d\le a$. These contributions are bounded because $p\asymp_r |B|$.
+In particular the lower-order normalized energies stay bounded.
+
+\subsection{All intermediate sizes}\label{sec:intermediate}
+Call the final set $B_*$ and let $s_*=|B_*|$.
+For each $1\le k\le s_*/|B_0|$, choose a lift with prime $p$ such that
+$R_0\le k\le pR_0$, where $R_0$ is the product of the primes
+\emph{after} this lift (empty product one). The successive ranges meet
+at their endpoints. Each previous point has $p$ choices of $u$ with
+$R_0$ descendants each. Split the values $0,\ldots,p-1$ into consecutive
+intervals of length $h_0=\lceil k/R_0\rceil$, dropping the remainder.
+From the descendants of each full interval retain any $k$.
+This gives at least
+\[
+ \frac{s_*}{pR_0}\left\lfloor\frac{p}{h_0}\right\rfloor
+   \ \ge\ \frac{s_*}{4k}
+\]
+disjoint pieces. For \emph{any} $r$ of them, including repetitions, the
+doubled sumset has fixed coordinates before the chosen lift. At that lift
+there are at most $(2h_0)^r$ possibilities, since a doubled interval
+has at most $2h_0$ values in each chosen direction.
+The later coordinates together have at most $R_0^r$ values.
+Consequently \eqref{eq:doubling} holds with $K=4^r$.
+
+\subsection{The weighted upper bounds}\label{sec:upper}
+For each fixed $\gamma\ge0$ use
+\[
+ \Phi(t)=\int_0^t \frac{t-v}{L_\gamma(v)}\,dv \qquad (t\ge0).
+\]
+This function is increasing and convex, and
+$\Phi(t)\asymp_\gamma t^2/L_\gamma(t)$. The lower bound follows by
+monotonicity of $L_\gamma$. For the upper bound split at $\sqrt t$
+for large $t$, using $L_\gamma(\sqrt t)\asymp_\gamma L_\gamma(t)$
+and $L_\gamma(t)\ll_\gamma\sqrt t$.
+Changing variables gives $\Phi(\lambda t)\le\lambda^2\Phi(t)$ for
+$\lambda\ge1$. Also, for $x,x+z\ge0$,
+\begin{equation}\label{eq:taylor}
+ 0\le\Phi(x+z)-\Phi(x)-z\Phi'(x)\le\Phi(|z|).
+\end{equation}
+Indeed $\Phi'$ is concave and vanishes at zero, so its increments over
+intervals of length $v$ are bounded by $\Phi'(v)$.
+
+On the uniform group of a lift let $R'$ be the new representation count,
+$R$ the base count pulled back by projection and $\Delta=R'-R$.
+Each base tuple has $p^r$ lifts across $p^r$ possible new coordinates.
+Thus $\Delta$ has conditional mean zero given the base coordinate.
+Tuples with distinct entries give one lift at every new coordinate.
+There are $O_r(|B|^{r-1})$ tuples with a repetition, each contributing
+at most two in mean absolute deviation over that coordinate.
+After averaging over base targets we obtain
+\[
+ \E|\Delta|\ll_r n^{-1},\qquad
+ \E\Delta^2=\E(R')^2-\E R^2\ll_r1.
+\]
+The second estimate uses \eqref{eq:lift} and $|B|/n=M$.
+Apply \eqref{eq:taylor} and split at $|\Delta|=\sqrt n$ to get
+\[
+ \E\Phi(R')-\E\Phi(R)
+ \ll_{r,\gamma} n^{-1/2}+1/L_\gamma(\sqrt n).
+\]
+Since $\log n_i\asymp_r 2^i$, the sum of these bounds through the last
+lift gives
+\begin{equation}\label{eq:pure}
+ \sum_{g\in G_N}\Phi(R_{r,B_*}(g))\ll_{r,\gamma} N^r\LL_\gamma(N).
+\end{equation}
+Here $R_{a,F}=\ind_F^{*a}$ in the group in use.
+The order of the sum follows by comparison with
+$\sum_{i\le O_r(1+\log\log N)}[(i+1)(\log(i+2))^\gamma]^{-1}$.
+The unweighted estimate is $E_r(B_*)\ll_r N^r(1+\log\log N)$
+by \eqref{eq:lift}.
+
+\subsection{An integer block covering an interval}\label{sec:integer}
+For a sufficiently large integer $Y_0$ choose the preceding terminal
+modulus with target $Y=(Y_0/(8r+8))^{1/r}$. Put $Q=N^r\asymp_r Y_0$.
+Encode each point by
+$\phi(a)=\sum_{j=0}^{r-1} a_j N^j$ using representatives $0\le a_j<N$,
+and write $D_0=\phi(B_*)\subset[0,Q)$. For each group sum of $2r$
+points there are at most $(2r)^r$ possible integer sums, by choosing
+the overflow in each coordinate independently.
+Thus the pieces in \cref{sec:intermediate} still satisfy
+\eqref{eq:doubling} with a constant depending only on $r$.
+
+Let $b_0=\lfloor Y_0/(2r)\rfloor$. For $Y_0\le n<2Y_0$ write
+$n-rb_0=qQ+m_0$, $0\le m_0<Q$. Represent the digit vector of $m_0$
+by $r$ points of $B_*$. Their encoded sum is $m_0+h$, with
+\[
+ h=\sum_{j=0}^{r-1}h_j N^{j+1},\qquad 0\le h_j\le r-1 .
+\]
+Now $h\le2(r-1)Q$ and $qQ\ge Y_0/2-Q$, so $qQ-h\ge0$.
+Use $b_0+D_0$ and its translates by all nonnegative corrections
+$qQ-h$ with $0\le qQ\le2Y_0$ and $h$ as above.
+This union $V_{Y_0}$ of $O_r(1)$ translates lies in $[c_rY_0,3Y_0]$
+for some $c_r>0$. Adding the correction to one term gives full coverage
+of $[Y_0,2Y_0)$.
+
+We detail the accounting used in this and the next step. When tuples are
+regrouped from old outputs to new ones, suppose each new output receives
+tuples from at most $H$ old outputs. Splitting a nonnegative count into
+parts does not increase the sum of $\Phi$, by convexity and $\Phi(0)=0$.
+Merging at most $H$ parts increases that sum by at most a factor $H$
+by Jensen and $\Phi(Ht)\le H^2\Phi(t)$. For $\phi$, an integer sum of
+$a\le r$ terms determines the group sum up to $O_r(1)$ choices of carries:
+given its digits, specify each incoming carry in $\{0,\ldots,a-1\}$
+and subtract it modulo $N$. A bounded union of translates also preserves
+upper estimates up to a constant, by marking the translate used at each
+entry and applying the same merging inequality. These statements hold
+for $t^2$ as well. Thus \eqref{eq:pure}, its unweighted version and
+\eqref{eq:lowerorder} transfer to $V_{Y_0}$ with $N^r\asymp_r Y_0$.
+
+\subsection{One choice of dilation for each dyadic scale}
+For all large dyadic $X$ take a prime $P_0\in(X/(16r),X/(8r)]$.
+Use $Y_0=P_0$ above and reduce $V_{P_0}$ modulo $P_0$, obtaining
+$H\subseteq\Z/P_0\Z$. Then $rH=\Z/P_0\Z$ and $u=|H|\asymp_r X^{1/r}$
+by counting and coverage. To bound moments from above, choose one
+representative in $V_{P_0}$ for each element of $H$.
+Only $O_r(1)$ possible integer totals have any given residue, so the
+previous accounting applies.
+
+For a nonzero residue $t$ let $U_t\subset[0,P_0)$ be the canonical
+representatives of $tH$. Put $b'=\lfloor X/(2r)\rfloor$ and let
+\[
+ W_X(t)=\bigcup_{0\le j\le\lfloor2X/P_0\rfloor}(b'+U_t+jP_0).
+\]
+This covers $[X,2X)$ in order $r$. Represent $n-rb'$ modulo $P_0$ by
+$U_t$. The sum of the chosen representatives is below $rP_0\le X/8$,
+while $n-rb'\ge X/2$. The difference is a permitted multiple of $P_0$.
+All $W_X(t)$ lie in $[c'_r X,3X]$ for a constant $c'_r>0$.
+The pure moment estimates are uniform in $t$, since dilation permutes
+the residues and taking representatives splits the counts.
+The pieces of $b_0+D_0$ survive reduction injectively because $Q<P_0$.
+Taking canonical representatives after dilation increases each doubled
+sumset size by at most $2r$. We have therefore retained at least
+$c''_r X^{1/r}/k$ disjoint pieces for each $k\le c''_r X^{1/r}$,
+with \eqref{eq:doubling} for all their ordered choices.
+
+Choose the multipliers in increasing order of $X$.
+Let $W$ be the union of earlier blocks. The lower-order estimates give
+$|W|\ll_r X^{1/r}$ and $E_a(W)\ll_r X^{a/r}$ for $a<r$.
+In fact, after disjointifying, the $L^{2a}$ triangle inequality on the
+circle bounds $E_a(W)^{1/(2a)}$ by a geometric sum of terms
+$O_r(Y_1^{1/(2r)})$ from earlier dyadic $Y_1$.
+If $1\le a<r$ and $b=r-a$, averaging over $t$ gives
+\begin{equation}\label{eq:mixed}
+ \E_t \norm{R_{a,W_X(t)}*R_{b,W}}_2^2
+ \ll_r E_a(H)E_b(W)+\frac{u^{2a}|W|^{2b}}{P_0-1}\ll_r X .
+\end{equation}
+To see this, mark the boundedly many possible shifts in new tuples.
+If two new $a$-sums in $H$ differ, equality of the mixed sums fixes at
+most one multiplier modulo $P_0$ for given old tuples. If the new sums
+agree modulo $P_0$, the old totals differ by one of $O_r(1)$ multiples
+of $P_0$, each giving at most $E_b(W)$ pairs by Cauchy--Schwarz.
+
+For $r\ge3$ impose one additional requirement. Put
+\[
+ Q_X(t)=u^{-2}\sum_{d\ge1} d^{r/2}\big(C_{d^r}(U_t)-u\big).
+\]
+Only $d^r<P_0$ can contribute. For any two distinct elements of $H$,
+their modular difference after dilation is uniform on the nonzero residues.
+If the difference of the integer lifts is divisible by $q$, its residue
+is among at most $2\lfloor(P_0-1)/q\rfloor$ possibilities. Hence
+\[
+ \E_t\big(C_q(U_t)-u\big)\le 2u^2/q,\qquad
+ \E_t Q_X(t)\le 2\sum_{d\ge1}d^{-r/2}<\infty .
+\]
+Choose $t$ with the sum of $Q_X(t)$ and all $r-1$ squared norms
+in \eqref{eq:mixed} divided by $X$ at most its average.
+For $r=2$ omit $Q_X$. This single choice controls every mixed term
+and, when $r\ge3$, all the congruences at once. It does not depend
+on $\gamma$.
+
+\subsection{Passage to an infinite basis}
+Write $W_X$ for the selected blocks and let $A=\bigcup_X W_X$.
+The coverage argument gives a basis. For $P=A\cap[1,x]$ only $X\ll_r x$
+can contribute, so $s=|P|\ll_r x^{1/r}$. Coverage supplies the reverse
+bound. A dyadic $X$ with $x/6<X\le x/3$ gives a full block inside $P$.
+Its pieces verify \cref{def:pieces} with uniform constants.
+
+Let $F_X$ be the sum of the pure new count and the mixed counts
+in \eqref{eq:mixed} with their binomial coefficients. Positivity makes
+$\sum_{X\ll_r x}F_X$ an upper bound for $f_{r,A}$ on $[1,x]$,
+even with overlaps. By \eqref{eq:pure}, \eqref{eq:mixed} and
+$\Phi(z)\ll_\gamma z^2$,
+$\sum_n\Phi(F_X(n))\ll_{r,\gamma}X\LL_\gamma(X)$.
+With $\lambda_X=\sqrt X/\sum_{Y_1\ll_r x}\sqrt{Y_1}$ over these same
+scales, Jensen gives
+\[
+ \sum_{n\le x}\Phi(f_{r,A}(n))
+ \le\sum_X\lambda_X\sum_n\Phi(F_X(n)/\lambda_X)
+ \ll_{r,\gamma}\sum_X\lambda_X^{-1} X\LL_\gamma(X)
+ \ll_{r,\gamma}x\LL_\gamma(x).
+\]
+Use the identical estimate for $\Phi(z)=z^2$ with $1+\log\log(T+X)$
+in place of $\LL_\gamma(X)$ to conclude \cref{thm:bases}.
+
+For $r\ge3$ the square root of $C_q$ is the Euclidean norm of the vector
+of residue counts. This norm is translation invariant and decreases on
+passing to a subset. Using the bound for $Q_X$ and summing over translates
+and blocks gives
+\[
+ C_{d^r}(P)^{1/2}\ll_r
+ \sum_{X\ll_r x}\left(X^{1/(2r)}+X^{1/r}d^{-r/4}\right)
+ \ll_r \sqrt{s}+s d^{-r/4}.
+\]
+This proves \eqref{eq:mod}. Raising to the required power gives
+\eqref{eq:joint}, since $\sum_{d\ge1}d^{r-r^2/2}<\infty$.
+For example, any $Kd$ residue classes modulo $d^r$ contain at most a
+proportion $O_r(\sqrt{K(d/s+d^{1-r/2})})$ of $P$, by Cauchy--Schwarz.
+This completes the proof of \cref{thm:residue}.\hfill$\square$
+
+\section{Why geometric spacing alone fails}\label{sec:spacing}
+For a prime $p>r$, let
+\[
+ P=\{(t,t^2,\ldots,t^r,u,tu,\ldots,t^{r-1}u):t,u\in\F_p\}.
+\]
+Then $s=p^2$. Newton's identities recover the multiset of $r$ first
+parameters from their first $r$ power sums. For $d$ distinct values
+there are $O_r(p^d)$ choices of the two ordered lists. The remaining
+equations have Vandermonde rank $d$ in the $2r$ second parameters,
+giving $p^{2r-d}$ choices. Thus $E_r(P)\ll_r p^{2r}$.
+
+For every dyadic $k\le p$ split each $u$-fiber into consecutive intervals
+of length $k$ and discard the remainder. This gives at least $m/2$
+pieces, each with $|B+B|\le2k$. At every such scale
+$\score_m\ge4^{-r}$, although $C$ stays bounded. In decreasing order
+of $k$ these $m$'s double at each step. Hence merely geometric separation
+cannot replace the hypothesis of \cref{thm:packing}.
+
+Encoding the $2r$ coordinates as digits in base $2rp$ gives the same
+conclusion in the integers. Equal $r$-sums force coordinatewise equality
+before reduction, so energy cannot increase. Each modular sum of two
+elements has at most $2^{2r}$ ordinary digit-sum lifts.
+Thus $|B+B|\le2^{2r+1}k$ and the integer score is at least
+$2^{-2r(r+1)}$. We make no claim that squaring is the weakest possible
+spacing rule.

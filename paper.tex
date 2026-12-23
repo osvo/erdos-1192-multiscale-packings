@@ -1,0 +1,381 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.9]{sourcesanspro}
+\usepackage{microtype,xcolor,booktabs,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17314A}
+\definecolor{sea}{HTML}{10635F}
+\usepackage[unicode,colorlinks=true,citecolor=sea,urlcolor=sea,linkcolor=sea,
+  pdftitle={A multiscale obstruction for additive bases with small second moment},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.6pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Additive bases and multiscale packings}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheoremstyle{main}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\crefname{prop}{Proposition}{Propositions}
+\Crefname{prop}{Proposition}{Propositions}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\wh}{\widehat}
+\newcommand{\sz}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eb}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\mom}{\mathcal M}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\score}{\mathcal T}
+\newcommand{\cp}{\mathcal C}
+\newcommand{\db}{\mathcal D}
+\newcommand{\rptr}{\mathcal R}
+\newcommand{\commentary}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\theday}{23 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192 \quad / \quad PARTIAL RESULT}\\[11pt]
+{\LARGE\bfseries\color{ink}A multiscale obstruction for additive bases\\[3pt]
+with small second moment}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small\theday\quad$\cdot$\quad Preprint for review}
+\end{center}
+\begin{abstract}
+We bound the number of widely separated scales at which a finite set admits
+large families of pieces whose joint sumsets have small doubles.
+The pieces may be chosen independently in each summand and at every scale.
+If the condition holds throughout the large prefixes of a basis of order $r$,
+its second moment up to $X$ is at least of order $X\log\log X$.
+We also obtain sharp lower bounds with weights depending on the number
+of representations, including a divergent borderline weight.
+The Vandermonde construction of \texttt{codex176743} attains these orders.
+For $r\ge3$ one can choose its dilations so that even the simultaneous
+perfect-power congruence bound expected at linear energy holds.
+The unrestricted existence question remains open.
+\end{abstract}
+
+\section{The question and the results}\label{sec:intro}
+Fix an integer $r\ge2$. For $A\subseteq\Z_{>0}$, let
+\[
+ f_{r,A}(n)=\#\{(a_1,\ldots,a_r)\in A^r:a_1+\cdots+a_r=n\}.
+\]
+Tuples are ordered and entries may repeat. Erd\H os~\cite[p.~99, (10)]{Erdos}
+asked whether for each $r$ there is a basis $A$ of order $r$ satisfying
+\begin{equation}\label{eq:main}
+ f_{r,A}(n)>0\ \text{for all sufficiently large }n,
+ \qquad \sum_{n\le X} f_{r,A}(n)^2\ll_r X .
+\end{equation}
+We follow the eventual-coverage convention of Problem 1192~\cite{Bloom,FC}.
+Allowing zero and adjoining a finite initial segment recovers coverage of every
+nonnegative integer. Such a change preserves the estimate by the Fourier norm
+triangle inequality applied to finite prefixes. Ruzsa proved the assertion
+for $r=2$~\cite{Ruzsa}.
+
+We use $jB$ for the sum of $j$ copies of $B$. For a nonempty finite set $P$
+in $\Z$ or a finite abelian group, put $s=|P|$,
+$R=\ind_P^{*r}$ and
+\[
+ E_r(P)=\sum_t R(t)^2,\qquad \cp_r(P)=E_r(P)/s^r .
+\]
+Convolution and the displayed sum use counting measure. A candidate for
+\eqref{eq:main} has $s^r\asymp X$ and $\cp_r(P)=O(1)$ for
+$P=A\cap[1,X]$. Indeed, coverage gives the lower size bound, while
+$s^r\le E_r(P)\le\sum_{n\le rX}f_{r,A}(n)^2$.
+
+\begin{definition}[Condition on the pieces]\label[definition]{def:pieces}
+Fix $0<c\le1/2$, $\delta>0$ and $K\ge1$.
+For every power of two $k\le cs$, each of $r$ positions is assigned a
+family of pairwise disjoint $k$-element subsets of $P$.
+We require that the families can be chosen so that at least
+$\delta(s/k)^r$ ordered choices, one piece per position, satisfy
+\begin{equation}\label{eq:doubling}
+ \sz{2(B_1+\cdots+B_r)}\le K k^r .
+\end{equation}
+We say a basis satisfies the condition if the same constants work for
+all its sufficiently large prefixes.
+\end{definition}
+
+The families at one scale need have no relation to those at another.
+Even within one scale the $r$ families may all differ.
+For example, \eqref{eq:doubling} holds if each selected sumset lies in
+a coset of a subgroup of order at most $Kk^r$. The subgroup may depend on
+the entire choice of pieces. In the integers, a progression of length
+at most $Kk^r/2$ containing the sumset also suffices.
+
+\begin{theorem}[Consequences for bases]\label{thm:bases}
+Every basis satisfying \cref{def:pieces} obeys, for all sufficiently large $X$,
+\begin{equation}\label{eq:loglog}
+ \sum_{n\le X} f_{r,A}(n)^2\gg X\log\log X .
+\end{equation}
+More generally let $T=\exp(\exp(e))$, and for fixed $\gamma\ge0$ put
+\[
+ L_\gamma(t)=\log\log(T+t)\,[\log\log\log(T+t)]^\gamma,\qquad
+ \LL_\gamma(x)=1+\sum_{2\le j\le\log\log(T+x)}
+                   \frac{1}{j(\log j)^\gamma}.
+\]
+Then the same bases satisfy
+\begin{equation}\label{eq:weighted}
+ \sum_{n\le X}\frac{f_{r,A}(n)^2}{L_\gamma(f_{r,A}(n))}
+       \gg X\LL_\gamma(X) \qquad(0\le\gamma\le1).
+\end{equation}
+For each $r$ there is a single basis satisfying the condition and attaining
+the corresponding upper bounds in \eqref{eq:loglog} and \eqref{eq:weighted},
+with the latter upper bound valid for every fixed $\gamma\ge0$.
+Constants may depend on the fixed parameters.
+\end{theorem}
+
+At $\gamma=1$ the loss $\LL_1(X)$ still diverges, of order
+$\log\log\log\log X$ as $X\to\infty$. The lower bounds concern
+a class of bases. We do not know how to deduce \cref{def:pieces}
+from coverage. In fact the order-two result of Ruzsa prevents such
+an implication at $r=2$.
+
+\begin{theorem}[Perfect-power moduli]\label{thm:residue}
+For $r\ge3$ the basis attaining the bounds above may also be chosen so
+that $s=|A\cap[1,X]|\asymp_r X^{1/r}$ and, uniformly for $d\ge1$,
+\begin{equation}\label{eq:mod}
+ C_{d^r}(P):=\#\{(x,y)\in P^2:x\equiv y\pmod{d^r}\}
+          \ll_r s+s^2 d^{-r/2},\qquad P=A\cap[1,X].
+\end{equation}
+In particular, for every finite set $\db$ of positive integers,
+\begin{equation}\label{eq:joint}
+ \sum_{d\in\db} d^r C_{d^r}(P)^r
+   \ll_r s^{2r}+s^r\sum_{d\in\db}d^r.
+\end{equation}
+\end{theorem}
+
+\commentary{Relation to earlier work}
+The construction, the $X\log\log X$ order for that construction and
+its weighted threshold already appear in the December notes
+of \texttt{codex176743}~\cite{Lift}. We prove the lower bounds for
+\emph{every} basis with the stated condition on pieces, and show that
+these bounds and \eqref{eq:mod} can hold simultaneously.
+Earlier projection arguments include the character estimates
+in~\cite{Lift}, the order-three residue tests in~\cite{Markers},
+and the simultaneous-moduli inequality of Ib\'a\~nez
+S\'anchez~\cite{Ibanez}. The last gives \eqref{eq:joint} for a thin
+basis if \eqref{eq:main} holds, by substituting $X\asymp s^r$
+and $E_r(P)=O(X)$ in that inequality.
+\Cref{thm:residue} shows that the resulting necessary bound, even
+combined with full eventual coverage and thinness, is insufficient.
+This comparison is confined to the displayed perfect-power estimate.
+
+\section{A finite packing inequality}\label{sec:packing}
+At a given level choose an integer $1\le k\le s/2$ and put $m=s/k$,
+which need not be an integer.
+For each position $i=1,\ldots,r$ let $\calB_i$ consist of $k$-sets in $P$
+with weights $w_{i,B}\ge0$ such that
+\begin{equation}\label{eq:weights}
+ \sum_{B\in\calB_i:\ x\in B} w_{i,B}\le1\qquad(x\in P).
+\end{equation}
+For an ordered choice $\mathbf B$ put
+$w(\mathbf B)=\prod_i w_{i,B_i}$ and $S(\mathbf B)=\sum_i B_i$.
+Define the score
+\[
+ \score_m=m^{-r}\sum_{\mathbf B}w(\mathbf B)
+             \frac{k^r}{|2S(\mathbf B)|}.
+\]
+In \cref{def:pieces}, take unit weights. Each available level then has
+$\score_m\ge\delta/K$.
+
+\begin{theorem}[Packing inequality]\label{thm:packing}
+If $m_1\ge2$ and $m_{j+1}\ge m_j^2$, then for arbitrary choices satisfying
+\eqref{eq:weights} at each level,
+\[
+ \sum_j\score_{m_j}\le10\cp_r(P).
+\]
+\end{theorem}
+
+\subsection{Three Fourier averages}
+Integrate over the dual group with Haar probability measure.
+We use $\wh B(\xi)=\sum_{x\in B}\overline{\xi(x)}$.
+In one position suppress its index, put $C=\cp_r(P)$, and define
+\[
+ a=\sum_B\frac{w_B|\wh B|^2}{s^2},\qquad
+ b=\sum_B\frac{w_B|\wh B|^4}{s^2 k^2},\qquad
+ f=\sum_B\frac{w_B|\wh B|^{2r}}{s^2 k^{2r-2}}.
+\]
+Since $\sum_B w_B k\le s$ and $|\wh B|\le k$,
+\begin{equation}\label{eq:point}
+ 0\le f\le b\le a\le1/m,\qquad b^{r-1}\le a^{r-2}f .
+\end{equation}
+For the second relation use H\"older on the weighted sum, interpolating
+powers $2$ and $2r$ to $4$. At $r=2$ this reads $b=f$.
+The ordered pair $(x,y)$ receives weight
+$u(x,y)=\sum_{B\ni x,y}w_B\le1$. Thus $a$ is the transform of the
+measure giving $u(x,y)/s^2$ at $x-y$, summed over pairs. Orthogonality
+and \eqref{eq:weights} imply
+\begin{equation}\label{eq:norm}
+ s^r\int a^r\le C,\qquad s^r\int f\le C m^{2r-2}.
+\end{equation}
+Indeed, the first integral counts equal sums with pair weights at most
+one. For the second, $\sum_Bw_BE_r(B)\le E_r(P)$ by charging each
+solution at its first entry.
+
+For a choice $\mathbf B$, let $\rho_{\mathbf B}$ be the law of the sum of
+independent uniform points, one from each piece.
+The law $\rho_{\mathbf B}*\rho_{\mathbf B}$ has total mass one on
+$2S(\mathbf B)$. Cauchy--Schwarz and Parseval give
+\begin{equation}\label{eq:score}
+ \score_m\le m^{-r}\sum_{\mathbf B}w(\mathbf B)k^r
+       \norm{\rho_{\mathbf B}*\rho_{\mathbf B}}_2^2
+   =s^r\int\prod_{i=1}^r b_i.
+\end{equation}
+Both results below therefore hold also for the middle expression,
+which takes into account the actual sum multiplicities.
+
+\subsection{Charging each solution at most once}
+By H\"older over the levels and the frequency variable in \eqref{eq:score},
+it suffices to show $\sum_j s^r\int b_j^r\le10C$ at one fixed position.
+Here and below a subscript $j$ refers to the level.
+Split indices into odd and even chains. In either one, the next value $n$
+after $m=m_j$ satisfies $n\ge m^4$. Use $n=\infty$ at the end.
+Within this chain define
+\[
+ v_j(x,y)=\left(u_j(x,y)-\sum_{\ell>j}u_\ell(x,y)\right)_+ .
+\]
+Pointwise, $v_j$ is at most
+$\max_{\ell\ge j}u_\ell-\max_{\ell>j}u_\ell$, with an empty maximum
+taken to be zero. Thus $\sum_j v_j\le1$.
+Let $d_j$ be the transform of the pair-difference measure formed as for
+$a_j$ but using $v_j$. It is real by symmetry. The discarded mass gives
+\[
+ |a_j-d_j|\le \sum_{\ell>j}s^{-2}\sum_{x,y}u_\ell(x,y)
+       \le \sum_{\ell>j}m_\ell^{-1}\le 2/n.
+\]
+On $a_j\ge4/n$, we have $b_j^r\le4d_j^2a_j^{r-2}$. Moreover,
+\begin{equation}\label{eq:charge}
+ \sum_{j\ \mathrm{in\ chain}} s^r\int d_j^2a_j^{r-2}\le C .
+\end{equation}
+After expansion each solution contributes $s^{-r}$ times the product
+of two $v_j$ weights and $r-2$ weights $u_j$. The sum of the products
+is at most one by the first pair alone. This argument needs no sign
+condition on $d_j$.
+
+On $U_j=\{a_j<4/n\}$, \eqref{eq:point} and \eqref{eq:norm} give
+\[
+ s^r\int_{U_j}f_j^r\le (4/n)^{r-1}C m^{2r-2}.
+\]
+Interpolating once more,
+\[
+ s^r\int_{U_j} b_j^r
+ \le \left(s^r\int a_j^r\right)^{(r-2)/(r-1)}
+     \left(s^r\int_{U_j} f_j^r\right)^{1/(r-1)}
+ \le 4 C m^2/n.
+\]
+Use the direct equality $b_j=f_j$ if $r=2$.
+Both chains together cost at most $8C$ from \eqref{eq:charge} and
+$4C\sum_j m_j^{-2}\le4C/3$ from the remaining regions,
+since $m_j\ge2^j$. This proves \cref{thm:packing}.\hfill$\square$
+
+\section{Where the energy occurs}\label{sec:weighted}
+Put $h=|\wh P|^2/s^2$, so $s^r\int h^r=C$. The next estimate locates
+energy using the Fourier transform of the \emph{whole} set.
+\begin{lemma}\label[lemma]{lem:shell}
+At a single level,
+\[
+ \score_m\le I_m+2r C m^{-1/2},\qquad
+ I_m=s^r\int_{\{m^{-r-1}\le h\le m^{-1/2}\}} h^r .
+\]
+\end{lemma}
+\begin{proof}
+At a fixed position $h-a$ is the transform of a nonnegative measure
+on differences, since $u\le1$. The same is true of $b$ by its definition.
+The inverse transform of $(h-a)b^{r-1}$ is therefore nonnegative
+at zero. In particular
+\[
+ Z:=s^r\int b^r\le s^r\int a b^{r-1}\le s^r\int h b^{r-1}.
+\]
+By \eqref{eq:point} and \eqref{eq:norm},
+$s^r\int b^{r-1}\le s^r\int a^{r-2}f\le C m^r$.
+Thus the part with $h<m^{-r-1}$ costs at most $C/m$.
+On $h>m^{-1/2}$, use $b/h\le m^{-1/2}$ to bound the contribution
+by $Cm^{-(r-1)/2}$. On the middle region apply
+$hb^{r-1}\le h^r/r+(1-1/r)b^r$. Moving $(1-1/r)Z$ to the left
+proves the bound for $Z$. Use \eqref{eq:score} and H\"older across
+the positions.
+\end{proof}
+
+\begin{prop}\label[prop]{prop:weighted}
+If $P$ satisfies \cref{def:pieces}, then, for all sufficiently large $s$,
+\[
+ C\gg\log\log s,\qquad
+ \frac1{s^r}\sum_t \frac{R(t)^2}{L_\gamma(R(t))}
+       \gg \LL_\gamma(s)\qquad(0\le\gamma\le1).
+\]
+\end{prop}
+\begin{proof}
+Fix an integer $D>2(r+1)$. Start with the largest power of two $k_1\le cs$
+and, while $m_j^D\le s$, take the largest power of two $k_{j+1}\le s/m_j^D$.
+Then $m_j^D\le m_{j+1}<2m_j^D$.
+In particular $\log m_j\asymp D^j$ and there are
+$J\asymp\log\log s$ levels. The bound for $C$ follows from
+\cref{thm:packing} since every score is at least $\eta=\delta/K$.
+
+If $C>(\log\log s)^2$, the second claim follows from $R\le s^r$,
+since $C/L_\gamma(s^r)$ then dominates $\LL_\gamma(s)$.
+Otherwise let $j_0=\lceil\log J\rceil$. For $j_0\le j\le J$,
+$m_j$ exceeds any fixed power of $J$ once $s$ is large enough.
+By \cref{lem:shell}, $I_{m_j}\ge\eta/2$. These frequency regions
+are disjoint by the choice of $D$.
+
+For a threshold $u$ write
+\[
+ F(u)=s^{-r}\sum_{t:\,R(t)\le u} R(t)^2,\qquad
+ H_j=2C m_j^{r(r+1)/2}.
+\]
+Discarding counts above $H_j$ costs at most
+$\sum_{R>H_j}R\le Cs^r/H_j$ in Fourier supremum norm.
+On each of the regions for $j_0\le i\le j$,
+$|\wh R|=s^r h^{r/2}\ge 2Cs^r/H_j$.
+By Parseval applied to the retained counts,
+\[
+ F(H_j)\ge\tfrac14\sum_{i=j_0}^j I_{m_i}\ge\tfrac{\eta}{8}(j-j_0+1).
+\]
+Put $\lambda_j=1/L_\gamma(H_j)$. Sum by parts, grouping the counts
+up to the first threshold together. The weighted moment divided by $s^r$
+is at least
+\[
+ \lambda_J F(H_J)+\sum_{j=j_0}^{J-1}(\lambda_j-\lambda_{j+1})F(H_j)
+ \ \ge\ \tfrac{\eta}{8}\sum_{j=j_0}^J\lambda_j
+ \ \gg\ \sum_{j=j_0}^J\frac{1}{j(\log j)^\gamma}.
+\]
+Here $\log H_j\ll D^j$ for $j\ge j_0$. By integral comparison the last
+sum has order $\LL_\gamma(s)$, including at $\gamma=1$, when
+$\log\log J-\log\log j_0\sim\log\log J$.
+\end{proof}
+
+For the lower bounds in \cref{thm:bases} take
+$P=A\cap[1,\lfloor X/r\rfloor]$. Coverage gives $s^r\gg X$.
+All $r$-sums from $P$ are at most $X$. Their counts are dominated by
+$f_{r,A}$, and $t^2/L_\gamma(t)$ is increasing for $0\le\gamma\le1$
+by differentiation. This proves \eqref{eq:loglog} and \eqref{eq:weighted}.
+In particular, taking $X=\lfloor\exp(1/\varepsilon)\rfloor$ and using
+$f_{r,A}(n)\le X^{r-1}$ for $n\le X$ gives
+\[
+ \sup_{X\ge1} X^{-1}\sum_{n\le X} f_{r,A}(n)^{2-\varepsilon}
+      \gg \log(1/\varepsilon)\qquad(\varepsilon\downarrow0).
+\]
+
+\input{construction}
+\input{references}
+\end{document}
